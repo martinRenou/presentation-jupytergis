@@ -66,9 +66,9 @@ Runs in JupyterLab, Jupyter Notebook and JupyterLite. No desktop install.
 
 ::: numbered
 1. Real-time **collaborative** map editing
-2. A **Python API** to build and edit maps from notebooks
-3. **Many geo formats**, local or remote
-4. **QGIS project** import and export
+2. **Many geo formats**, local or remote
+3. **QGIS project** import and export
+4. A **Python API** to build and edit maps from notebooks
 5. Runs **fully in the browser** with JupyterLite
 :::
 
@@ -154,7 +154,128 @@ collaborator".
 :::
 
 
-# <span class="section-number">02</span>Python API {.section-slide background-color="#0e1f26"}
+# <span class="section-number">02</span>Geo formats {.section-slide background-color="#0e1f26"}
+
+::: section-sub
+Vector and raster, local files or remote URLs, rendered in the browser.
+:::
+
+
+## Supported formats
+
+::::::::columns
+:::::{.column width=50%}
+### Vector
+
+- GeoJSON
+- Shapefile
+- GeoParquet
+- GeoPackage
+- Vector tiles (MVT, PMTiles)
+:::::
+
+:::::{.column width=50%}
+### Raster
+
+- XYZ tiles, WMS, WMTS
+- GeoTIFF and Cloud-Optimized GeoTIFF
+- GeoPackage rasters
+- GeoZarr
+- Images, hillshade, terrain
+:::::
+::::::::
+
+:::fragment
+Plus **STAC** catalog search and **OpenEO** process graphs.
+:::
+
+:::notes
+Rendering is done client-side with OpenLayers. COGs are streamed by range requests,
+so you only fetch what's on screen.
+:::
+
+
+## GeoJSON: load and style vector data
+
+<video class="r-stretch" src="assets/videos/jupytergis.mp4" controls muted loop playsinline data-autoplay></video>
+
+::: footer
+Running in JupyterLite, on Notebook.link
+:::
+
+:::notes
+- Dark basemap from the Layer Browser
+- USGS live earthquake feed (past month, M4.5+) as a GeoJSON layer, straight from its URL
+- Symbology editor: color ramp + radius by magnitude
+- Fly to the strongest quake, identify tool shows its attributes
+:::
+
+
+## Cloud-optimized GeoTIFF
+
+<video class="r-stretch" src="assets/videos/jupytergis-geotiff.mp4" controls muted loop playsinline data-autoplay></video>
+
+::: footer
+Running in JupyterLite, on Notebook.link
+:::
+
+:::notes
+- Copernicus 30 m elevation of the Swiss Alps, a COG read with range requests
+  (through Notebook.link's CORS proxy)
+- Plain white at first: raw elevation values
+- "hot" color map in the symbology editor, then zoom on the peaks
+:::
+
+
+# <span class="section-number">03</span>QGIS interoperability {.section-slide background-color="#0e1f26"}
+
+::: section-sub
+Open a QGIS project and edit it together, in real time.
+:::
+
+
+## Open and save QGIS projects
+
+The `jupytergis-qgis` server extension reads and writes `.qgs` / `.qgz` files.
+
+```python
+doc = GISDocument("project.qgz")      # import a QGIS project
+doc.export_to_qgis("exported.qgz")    # export a JupyterGIS document
+```
+
+:::{.fragment .status-grid}
+::: {}
+[Round-trips]{.label}
+
+- Raster and vector tiles
+- GeoTIFF
+- GeoJSON, GeoPackage
+- Layer tree and groups
+- Opacity and visibility
+:::
+
+::: {.warn}
+[Partial]{.label}
+
+- Symbology: best-effort translation
+- Advanced QGIS features are not supported
+- GeoZarr and OpenEO layers are skipped on export, with a warning
+:::
+
+::: {.no}
+[Requires a server]{.label}
+
+- Not yet available in JupyterLite
+:::
+:::
+
+:::notes
+The goal isn't to replace QGIS but to work alongside it: open a colleague's QGIS
+project in Jupyter, collaborate on it, send it back.
+:::
+
+
+# <span class="section-number">04</span>Python API {.section-slide background-color="#0e1f26"}
 
 ::: section-sub
 Script maps from a notebook. The kernel is just another collaborator.
@@ -275,127 +396,6 @@ Limitation: computation still happens at full resolution, no use of overviews ye
 :::
 
 
-# <span class="section-number">03</span>Geo formats {.section-slide background-color="#0e1f26"}
-
-::: section-sub
-Vector and raster, local files or remote URLs, rendered in the browser.
-:::
-
-
-## Supported formats
-
-::::::::columns
-:::::{.column width=50%}
-### Vector
-
-- GeoJSON
-- Shapefile
-- GeoParquet
-- GeoPackage
-- Vector tiles (MVT, PMTiles)
-:::::
-
-:::::{.column width=50%}
-### Raster
-
-- XYZ tiles, WMS, WMTS
-- GeoTIFF and Cloud-Optimized GeoTIFF
-- GeoPackage rasters
-- GeoZarr
-- Images, hillshade, terrain
-:::::
-::::::::
-
-:::fragment
-Plus **STAC** catalog search and **OpenEO** process graphs.
-:::
-
-:::notes
-Rendering is done client-side with OpenLayers. COGs are streamed by range requests,
-so you only fetch what's on screen.
-:::
-
-
-## GeoJSON: load and style vector data
-
-<video class="r-stretch" src="assets/videos/jupytergis.mp4" controls muted loop playsinline data-autoplay></video>
-
-::: footer
-Running in JupyterLite, on Notebook.link
-:::
-
-:::notes
-- Dark basemap from the Layer Browser
-- USGS live earthquake feed (past month, M4.5+) as a GeoJSON layer, straight from its URL
-- Symbology editor: color ramp + radius by magnitude
-- Fly to the strongest quake, identify tool shows its attributes
-:::
-
-
-## Cloud-optimized GeoTIFF
-
-<video class="r-stretch" src="assets/videos/jupytergis-geotiff.mp4" controls muted loop playsinline data-autoplay></video>
-
-::: footer
-Running in JupyterLite, on Notebook.link
-:::
-
-:::notes
-- Copernicus 30 m elevation of the Swiss Alps, a COG read with range requests
-  (through Notebook.link's CORS proxy)
-- Plain white at first: raw elevation values
-- "hot" color map in the symbology editor, then zoom on the peaks
-:::
-
-
-# <span class="section-number">04</span>QGIS interoperability {.section-slide background-color="#0e1f26"}
-
-::: section-sub
-Open a QGIS project and edit it together, in real time.
-:::
-
-
-## Open and save QGIS projects
-
-The `jupytergis-qgis` server extension reads and writes `.qgs` / `.qgz` files.
-
-```python
-doc = GISDocument("project.qgz")      # import a QGIS project
-doc.export_to_qgis("exported.qgz")    # export a JupyterGIS document
-```
-
-:::{.fragment .status-grid}
-::: {}
-[Round-trips]{.label}
-
-- Raster and vector tiles
-- GeoTIFF
-- GeoJSON, GeoPackage
-- Layer tree and groups
-- Opacity and visibility
-:::
-
-::: {.warn}
-[Partial]{.label}
-
-- Symbology: best-effort translation
-- Advanced QGIS features are not supported
-- GeoZarr and OpenEO layers are skipped on export, with a warning
-:::
-
-::: {.no}
-[Requires a server]{.label}
-
-- Not yet available in JupyterLite
-:::
-:::
-
-:::notes
-The goal isn't to replace QGIS but to work alongside it: open a colleague's QGIS
-project in Jupyter, collaborate on it, send it back.
-:::
-
-
 # <span class="section-number">05</span>In the browser {.section-slide background-color="#0e1f26"}
 
 ::: section-sub
@@ -410,8 +410,8 @@ with Python compiled to WebAssembly.
 
 :::incremental
 - Zero install: share a link, it just works
-- The Python API works in the browser too
 - Static hosting: GitHub Pages, Read the Docs...
+- JupyterGIS's Python API works in the in-browser Python kernel
 - Without a server: no real-time collaboration (yet? 😉), no QGIS import/export (yet!), no server-side tiling (yet?)
 :::
 
