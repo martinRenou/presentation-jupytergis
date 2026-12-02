@@ -237,6 +237,44 @@ Examples adapted from examples/99-Symbology.ipynb, each cell draws a map in its 
 :::
 
 
+## Jupyter Tiler: live tiles from the kernel
+
+Turn any [Xarray](https://xarray.dev) `DataArray` into a map layer. The kernel spawns a
+**lazy tiling service**, and JupyterGIS displays it live.
+
+```python
+ds = xr.open_zarr("s3://.../sentinel-2.zarr")   # lazy, nothing loaded yet
+ndsi = (ds.green - ds.swir16) / (ds.green + ds.swir16)
+
+await doc.add_data_array_layer(ndsi, name="NDSI",
+                               colormap_name="blues", colormap_range=(0, 1))
+```
+
+::: {.flow .fragment}
+<div class="flow-step"><span class="label">Kernel</span>Xarray / Dask computation</div>
+<div class="flow-arrow">→</div>
+<div class="flow-step"><span class="label">In-kernel tile server</span>TiTiler computes each tile on request</div>
+<div class="flow-arrow">→</div>
+<div class="flow-step"><span class="label">JupyterGIS</span>Raster layer</div>
+:::
+
+::: {.muted .fragment}
+Only what is on screen gets computed. Pan or zoom, and new tiles are computed on the fly.
+
+`pip install "jupytergis[tiler]"`
+:::
+
+:::notes
+Built on TiTiler (Development Seed). The tile server runs inside the kernel, next to
+the data, and is registered as a raster source in the document.
+
+Works with any custom computation on a DataArray: no need to precompute or export a
+GeoTIFF. Needs a real kernel, so not available in JupyterLite.
+
+Limitation: computation still happens at full resolution, no use of overviews yet.
+:::
+
+
 # <span class="section-number">03</span>Geo formats {.section-slide background-color="#0e1f26"}
 
 ::: section-sub
@@ -278,7 +316,7 @@ so you only fetch what's on screen.
 :::
 
 
-## Live GeoJSON feed
+## GeoJSON: load and style vector data
 
 <video class="r-stretch" src="assets/videos/jupytergis.mp4" controls muted loop playsinline data-autoplay></video>
 
@@ -313,7 +351,7 @@ Running in JupyterLite, on Notebook.link
 # <span class="section-number">04</span>QGIS interoperability {.section-slide background-color="#0e1f26"}
 
 ::: section-sub
-Work alongside QGIS, not instead of it.
+Open a QGIS project and edit it together, in real time.
 :::
 
 
@@ -334,20 +372,21 @@ doc.export_to_qgis("exported.qgz")    # export a JupyterGIS document
 - GeoTIFF
 - GeoJSON, GeoPackage
 - Layer tree and groups
-- Opacity, visibility, symbology
+- Opacity and visibility
 :::
 
 ::: {.warn}
 [Partial]{.label}
 
-- Advanced QGIS styling may be simplified
-- GeoZarr, OpenEO layers are skipped, with a warning
+- Symbology: best-effort translation
+- Advanced QGIS features are not supported
+- GeoZarr and OpenEO layers are skipped on export, with a warning
 :::
 
 ::: {.no}
 [Requires a server]{.label}
 
-- Not available in JupyterLite
+- Not yet available in JupyterLite
 :::
 :::
 
@@ -367,13 +406,13 @@ JupyterLite: Jupyter on WebAssembly, no server needed.
 ## JupyterLite
 
 [JupyterLite](https://jupyterlite.readthedocs.io) runs Jupyter **entirely in the browser**,
-with Python compiled to WebAssembly (Pyodide).
+with Python compiled to WebAssembly.
 
 :::incremental
 - Zero install: share a link, it just works
 - The Python API works in the browser too
 - Static hosting: GitHub Pages, Read the Docs...
-- Without a server: no real-time collaboration, no QGIS import/export, no server-side tiling
+- Without a server: no real-time collaboration (yet? 😉), no QGIS import/export (yet!), no server-side tiling (yet?)
 :::
 
 :::fragment
@@ -388,6 +427,43 @@ with Python compiled to WebAssembly (Pyodide).
 :::notes
 Notebook.link is built on JupyterLite and makes it one click to open any GitHub repo
 in the browser.
+:::
+
+
+## A new rendering engine: MapLibre + deck.gl
+
+[Feature preview]{.badge}
+
+We are moving from [OpenLayers](https://openlayers.org) to [MapLibre GL](https://maplibre.org)
+combined with [deck.gl](https://deck.gl): GPU-accelerated rendering.
+
+::::::::columns
+:::::{.column width=50%}
+:::incremental
+- **Much faster** rendering of large datasets
+- **3D**: 3D Tiles, 3D data, terrain
+- Same `.jGIS` documents, same Python API
+:::
+:::::
+
+:::::{.column width=50%}
+Opt in per document:
+
+```python
+doc = GISDocument(map_adapter="maplibre")
+```
+
+::: muted
+Work in progress: not every layer type and tool is supported yet.
+:::
+:::::
+::::::::
+
+:::notes
+Still WIP, available as a feature preview. OpenLayers remains the default.
+
+Not yet supported in the MapLibre adapter: story maps, draw tool, layer comparison,
+Shapefile / GeoParquet / GeoPackage / GeoZarr / OpenEO sources.
 :::
 
 
