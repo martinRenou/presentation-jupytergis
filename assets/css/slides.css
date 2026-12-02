@@ -56,12 +56,14 @@
   border-radius: 10px !important;
 }
 
-.reveal .esa-logo {
-  width: 220px;
-}
-
-.reveal .cnes-logo {
-  width: 140px;
+.reveal .funding-item .funding-logo {
+  flex: 0 0 200px;
+  width: 200px;
+  min-width: 200px;
+  max-width: 200px;
+  height: 80px;
+  box-sizing: border-box;
+  margin: 0;
 }
 
 .reveal .partners {

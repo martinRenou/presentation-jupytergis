@@ -101,11 +101,14 @@ These five points are the outline of the talk.
   <img src="assets/images/cnes.png" class="funding-logo cnes-logo" />
 </div>
 
-<div class="partners">
-  Development led by <a href="https://quantstack.net">QuantStack</a>, with
-  <a href="https://dse.berkeley.edu">Schmidt DSE @ UC Berkeley</a>,
-  <a href="https://www.simula.no">Simula Research Lab</a> and
-  <a href="https://developmentseed.org">Development Seed</a>.
+<div class="funding-item">
+  <p>
+    Development led by <a href="https://quantstack.net">QuantStack</a>, with
+    <a href="https://dse.berkeley.edu">Schmidt DSE @ UC Berkeley</a>,
+    <a href="https://www.simula.no">Simula Research Lab</a> and
+    <a href="https://developmentseed.org">Development Seed</a>.
+  </p>
+  <img src="assets/images/quantstack.svg" alt="QuantStack" class="funding-logo quantstack-logo" />
 </div>
 
 
