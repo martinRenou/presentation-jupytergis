@@ -1,0 +1,63 @@
+#title-slide .title {
+  font-size: 1.3em;
+  line-height: 1.2;
+}
+
+.caption, figcaption {
+  margin: auto;
+  text-align: center;
+}
+
+section.even-smaller-header h2 {
+  font-size: 1.75em !important;
+}
+
+.elevator-pitch {
+  text-align: center;
+}
+
+.elevator-pitch hr {
+  width: 50%;
+  margin: auto;
+}
+
+.jupyter-orange {
+  color: #F37636;
+  font-weight: bold;
+}
+
+.evenly-spaced {
+  height: 80%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
+h3 {
+  opacity: 0.7;
+}
+
+.reveal .funding-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 1rem;
+}
+
+.reveal .funding-item > div {
+  flex: 1;
+}
+
+.reveal .funding-logo {
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.reveal .esa-logo {
+  width: 250px;
+}
+
+.reveal .cnes-logo {
+  width: 150px;
+}

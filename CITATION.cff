@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite it using the metadata from this file.
+
+title: "JupyterGIS @ Compute! Paris 2026"  # TODO: Real title
+url: "https://geojupyter.github.io/presentation-compute-paris2026/"
+repository-code: "https://github.com/geojupyter/presentation-compute-paris2026"
+# doi: "TODO"
+abstract: >-
+  A presentation about GeoJupyter given at Compute! Paris 2026.
+
+# type: "presentation"
+license: "BSD-3-Clause"
+keywords:
+  - "Jupyter"
+  - "GIS"
+  - "Python"
+  - "Geospatial"
+  - "Cloud"
+
+contact:
+  - name: "The GeoJupyter Community"
+    website: "https://geojupyter.org"
+  - name: "The GeoJupyter Community Chat"
+    website: "https://jupyter.zulipchat.com"
+
+version: "0.0.1"
+# date-released: "TODO"
+
+authors:
+  - name: "The GeoJupyter Community"
+  - family-names: "Renou"
+    given-names: "Martin"
+    affiliation: "QuantStack"
+    alias: "martinRenou"
+    orcid: "https://orcid.org/0009-0002-3422-9156"
+    website: "https://github.com/martinRenou/"
+  - family-names: "Eynard-Bontemps"
+    given-names: "Guillaume"
+    affiliation: "CNES"
+    alias: "guillaumeeb"
+    orcid: "https://orcid.org/0000-0002-5210-0164"
+    # website: "TODO"

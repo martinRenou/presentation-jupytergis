@@ -1,0 +1,14 @@
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+.ipynb_checkpoints
+
+/.quarto/
+_site/
+site_libs/
+**/*.quarto_ipynb
+*.html
+
+.jupyter/
+.jupyter_ystore.db
