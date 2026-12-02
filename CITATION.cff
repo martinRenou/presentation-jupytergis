@@ -2,12 +2,12 @@ cff-version: 1.2.0
 message: >-
   If you use this software, please cite it using the metadata from this file.
 
-title: "JupyterGIS @ Compute! Paris 2026"  # TODO: Real title
-url: "https://geojupyter.github.io/presentation-compute-paris2026/"
-repository-code: "https://github.com/geojupyter/presentation-compute-paris2026"
+title: "JupyterGIS: collaborative, in-browser GIS built on Jupyter"
+url: "https://geojupyter.github.io/presentation-jupytergis/"
+repository-code: "https://github.com/geojupyter/presentation-jupytergis"
 # doi: "TODO"
 abstract: >-
-  A presentation about GeoJupyter given at Compute! Paris 2026.
+  A presentation of JupyterGIS features: real-time collaboration, Python API, geo formats, QGIS interoperability and JupyterLite support.
 
 # type: "presentation"
 license: "BSD-3-Clause"
@@ -35,9 +35,3 @@ authors:
     alias: "martinRenou"
     orcid: "https://orcid.org/0009-0002-3422-9156"
     website: "https://github.com/martinRenou/"
-  - family-names: "Eynard-Bontemps"
-    given-names: "Guillaume"
-    affiliation: "CNES"
-    alias: "guillaumeeb"
-    orcid: "https://orcid.org/0000-0002-5210-0164"
-    # website: "TODO"

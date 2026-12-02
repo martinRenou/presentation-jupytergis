@@ -1,19 +1,433 @@
 ---
-title: "[GeoJupyter](https://geojupyter.org) @ [Compute! Paris 2026](https://compute.events/paris2026/)"
+title: "JupyterGIS"
+subtitle: "Collaborative, in-browser GIS built on Jupyter"
+authors:
+  - name: "Martin Renou"
+    orcid: "0009-0002-3422-9156"
+    affiliations:
+      - "QuantStack"
+title-slide-attributes:
+  data-background-color: "#0e1f26"
+  data-notes: |
+    Hello everyone!
 format:
-  html:
-    toc: false
+  revealjs:
+    theme: ["default", "assets/css/theme.scss"]
+    css: "assets/css/slides.css"
+    highlight-style: "github"
+    code-line-numbers: false
+    footer: "[jupytergis.readthedocs.io](https://jupytergis.readthedocs.io) · [github.com/geojupyter/jupytergis](https://github.com/geojupyter/jupytergis)"
+    auto-stretch: true
+    slide-number: "c/t"
+    transition: "fade"
+    transition-speed: "fast"
+    center: false
 ---
 
-Thanks for listening to our presentation! :grin:
+## About me
+
+:::::: about
+::: {}
+<dl>
+  <dt>Role</dt>
+  <dd>Technical Director at <a href="https://quantstack.net">QuantStack</a></dd>
+  <dt>Maintainer & contributor</dt>
+  <dd>
+    <a href="https://github.com/geojupyter/jupytergis">JupyterGIS</a>,
+    <a href="https://github.com/jupyterlite">JupyterLite</a>,
+    <a href="https://github.com/jupyter-widgets">Jupyter Widgets</a>,
+    <a href="https://github.com/jupytercad">JupyterCAD</a>,
+    <a href="https://conda-forge.org/">conda-forge</a>
+  </dd>
+  <dt>Currently</dt>
+  <dd>Working on <a href="https://github.com/notebook-link">Notebook.link</a></dd>
+  <dt>GitHub</dt>
+  <dd><a href="https://github.com/martinRenou"><code>martinRenou</code></a></dd>
+</dl>
+:::
+::::::
 
 
-## :playground_slide: Check out our [slides](/slides.md)!
+## JupyterGIS
 
-## :handshake: How you can join our community
+![](/assets/images/jupytergis-screenshot.jpg){.r-stretch}
 
-{{< include _join.md >}}
+:::notes
+In-browser GIS with real-time collaboration. Built on Jupyter, but usable on its own.
+Flagship project of the GeoJupyter community.
+:::
 
-## :phone: Contact us
 
-{{< include _contact.md >}}
+## A GIS that lives in Jupyter
+
+::: {.lead}
+Runs in JupyterLab, Jupyter Notebook and JupyterLite. No desktop install.
+:::
+
+::: numbered
+1. Real-time **collaborative** map editing
+2. A **Python API** to build and edit maps from notebooks
+3. **Many geo formats**, local or remote
+4. **QGIS project** import and export
+5. Runs **fully in the browser** with JupyterLite
+:::
+
+```bash
+pip install jupytergis   # or: mamba install -c conda-forge jupytergis
+```
+
+:::notes
+These five points are the outline of the talk.
+:::
+
+
+## Who is behind it
+
+<div class="funding-item">
+  <p>
+    Started from a
+    <a href="https://www.esa.int">European Space Agency</a>
+    grant: <em>Real-time collaboration and collaborative editing for GIS workflows with
+    Jupyter and QGIS.</em>
+  </p>
+  <img src="assets/images/esa.jpeg" class="funding-logo esa-logo" />
+</div>
+
+<div class="funding-item">
+  <p>
+    Multiple grants from the
+    <a href="https://cnes.fr/en">Centre National d'Études Spatiales</a> (CNES).
+  </p>
+  <img src="assets/images/cnes.png" class="funding-logo cnes-logo" />
+</div>
+
+<div class="partners">
+  Development led by <a href="https://quantstack.net">QuantStack</a>, with
+  <a href="https://dse.berkeley.edu">Schmidt DSE @ UC Berkeley</a>,
+  <a href="https://www.simula.no">Simula Research Lab</a> and
+  <a href="https://developmentseed.org">Development Seed</a>.
+</div>
+
+
+# <span class="section-number">01</span>Collaborative GIS editing {.section-slide background-color="#0e1f26"}
+
+::: section-sub
+Google Docs, for maps.
+:::
+
+
+## One document, many editors
+
+Built on [**jupyter-collaboration**](https://github.com/jupyterlab/jupyter-collaboration):
+a `.jGIS` file is a shared [Yjs](https://yjs.dev) document, synced in real time between
+everyone who opens it.
+
+:::incremental
+- Edit layers, sources and symbology together, without conflicts
+- See everyone's **cursor** on the map
+- **Follow** a collaborator's viewport
+- **Annotate** and comment on map locations
+- Python kernels are collaborators too
+:::
+
+```bash
+pip install jupytergis jupyter-collaboration
+```
+
+:::notes
+The document model is a CRDT. Every client (browser tab or Python kernel) holds a copy
+and syncs updates through the Jupyter server. That's why the Python API is "just another
+collaborator".
+:::
+
+
+## Cursors, follow mode, annotations
+
+::: gif-grid
+![Live cursors](/assets/images/jupytergis-collab-cursors.gif)
+
+![Follow mode](/assets/images/jupytergis-collab-follow.gif)
+
+![Concurrent edits](/assets/images/jupytergis-collab-edit.gif)
+
+![Spatial annotations](/assets/images/jupytergis-collab-annotate.gif)
+:::
+
+
+# <span class="section-number">02</span>Python API {.section-slide background-color="#0e1f26"}
+
+::: section-sub
+Script maps from a notebook. The kernel is just another collaborator.
+:::
+
+
+## Build maps from a notebook
+
+```python
+from jupytergis import GISDocument, constant
+
+doc = GISDocument("my_map.jGIS")  # opens or creates the file
+await doc.ready()
+
+doc.add_raster_layer(url="https://tile.openstreetmap.org/{z}/{x}/{y}.png")
+doc.add_geojson_layer(
+    name="Ship Trajectories",
+    path="https://openlayers.org/en/latest/examples/data/geojson/ship-trajectories.json",
+    symbology=[constant("red").encoding("stroke")],
+)
+doc.add_geotiff_layer(name="Sentinel-2", url="https://.../TCI.tif")
+
+doc.sidecar()  # open the map next to the notebook
+```
+
+:::fragment
+Edits from Python show up **live** for everyone who has the map open.
+:::
+
+:::notes
+Same document model as the UI. Python edits and UI edits go through the same shared
+document.
+:::
+
+
+## Data-driven symbology
+
+A small grammar, inspired by Vega-Lite.
+
+```python
+from jupytergis import field, ClassificationMode
+
+doc.add_geojson_layer(
+    path="data/eq.geojson",
+    symbology=[
+        field("mag").encoding("radius"),
+        field("felt")
+        .colormap("viridis", domain=[1, 9000],
+                  mode=ClassificationMode.LOGARITHMIC, n_shades=10)
+        .encoding("fill"),
+    ],
+)
+```
+
+:::fragment
+Plus conditional rules, heatmaps, and Python expressions evaluated per feature or per pixel.
+
+```python
+when(field("mag") >= 6).constant("red").encoding("fill")
+```
+:::
+
+
+## Symbology from Python
+
+<video class="r-stretch" src="assets/videos/jupytergis-symbology.mp4" controls muted loop playsinline data-autoplay></video>
+
+::: footer
+Running in JupyterLite, on Notebook.link
+:::
+
+:::notes
+Examples adapted from examples/99-Symbology.ipynb, each cell draws a map in its output:
+
+- viridis color ramp + size by magnitude on the earthquakes
+- a when() rule that keeps only M6+
+- a heatmap of ship tracks off Gothenburg
+- a per-pixel python_expr classifying the Alps elevation GeoTIFF
+  (lakes / pastures / forest / rock / snow)
+:::
+
+
+# <span class="section-number">03</span>Geo formats {.section-slide background-color="#0e1f26"}
+
+::: section-sub
+Vector and raster, local files or remote URLs, rendered in the browser.
+:::
+
+
+## Supported formats
+
+::::::::columns
+:::::{.column width=50%}
+### Vector
+
+- GeoJSON
+- Shapefile
+- GeoParquet
+- GeoPackage
+- Vector tiles (MVT, PMTiles)
+:::::
+
+:::::{.column width=50%}
+### Raster
+
+- XYZ tiles, WMS, WMTS
+- GeoTIFF and Cloud-Optimized GeoTIFF
+- GeoPackage rasters
+- GeoZarr
+- Images, hillshade, terrain
+:::::
+::::::::
+
+:::fragment
+Plus **STAC** catalog search and **OpenEO** process graphs.
+:::
+
+:::notes
+Rendering is done client-side with OpenLayers. COGs are streamed by range requests,
+so you only fetch what's on screen.
+:::
+
+
+## Live GeoJSON feed
+
+<video class="r-stretch" src="assets/videos/jupytergis.mp4" controls muted loop playsinline data-autoplay></video>
+
+::: footer
+Running in JupyterLite, on Notebook.link
+:::
+
+:::notes
+- Dark basemap from the Layer Browser
+- USGS live earthquake feed (past month, M4.5+) as a GeoJSON layer, straight from its URL
+- Symbology editor: color ramp + radius by magnitude
+- Fly to the strongest quake, identify tool shows its attributes
+:::
+
+
+## Cloud-optimized GeoTIFF
+
+<video class="r-stretch" src="assets/videos/jupytergis-geotiff.mp4" controls muted loop playsinline data-autoplay></video>
+
+::: footer
+Running in JupyterLite, on Notebook.link
+:::
+
+:::notes
+- Copernicus 30 m elevation of the Swiss Alps, a COG read with range requests
+  (through Notebook.link's CORS proxy)
+- Plain white at first: raw elevation values
+- "hot" color map in the symbology editor, then zoom on the peaks
+:::
+
+
+# <span class="section-number">04</span>QGIS interoperability {.section-slide background-color="#0e1f26"}
+
+::: section-sub
+Work alongside QGIS, not instead of it.
+:::
+
+
+## Open and save QGIS projects
+
+The `jupytergis-qgis` server extension reads and writes `.qgs` / `.qgz` files.
+
+```python
+doc = GISDocument("project.qgz")      # import a QGIS project
+doc.export_to_qgis("exported.qgz")    # export a JupyterGIS document
+```
+
+:::{.fragment .status-grid}
+::: {}
+[Round-trips]{.label}
+
+- Raster and vector tiles
+- GeoTIFF
+- GeoJSON, GeoPackage
+- Layer tree and groups
+- Opacity, visibility, symbology
+:::
+
+::: {.warn}
+[Partial]{.label}
+
+- Advanced QGIS styling may be simplified
+- GeoZarr, OpenEO layers are skipped, with a warning
+:::
+
+::: {.no}
+[Requires a server]{.label}
+
+- Not available in JupyterLite
+:::
+:::
+
+:::notes
+The goal isn't to replace QGIS but to work alongside it: open a colleague's QGIS
+project in Jupyter, collaborate on it, send it back.
+:::
+
+
+# <span class="section-number">05</span>In the browser {.section-slide background-color="#0e1f26"}
+
+::: section-sub
+JupyterLite: Jupyter on WebAssembly, no server needed.
+:::
+
+
+## JupyterLite
+
+[JupyterLite](https://jupyterlite.readthedocs.io) runs Jupyter **entirely in the browser**,
+with Python compiled to WebAssembly (Pyodide).
+
+:::incremental
+- Zero install: share a link, it just works
+- The Python API works in the browser too
+- Static hosting: GitHub Pages, Read the Docs...
+- Without a server: no real-time collaboration, no QGIS import/export, no server-side tiling
+:::
+
+:::fragment
+**Every screencast in this talk ran in JupyterLite**, on Notebook.link.
+:::
+
+<a class="cta" href="https://notebook.link/github/geojupyter/jupytergis/lab/?path=examples%2Ffrance_hiking.jGIS">
+  <img src="assets/images/notebook-link-logo.svg" alt="" class="notebook-link-logo" />
+  Try JupyterGIS on Notebook.link
+</a>
+
+:::notes
+Notebook.link is built on JupyterLite and makes it one click to open any GitHub repo
+in the browser.
+:::
+
+
+## And more
+
+::::::::columns
+:::::{.column width=45%}
+- **Story maps** (scrollytelling)
+- **STAC** catalog search
+- **OpenEO** process graphs
+- **Xarray** layers via Jupyter Tiler
+- Hillshade, terrain, heatmaps
+- **GDAL** processing in the browser
+- AI skills with Jupyter AI
+:::::
+
+:::::{.column width=55%}
+![Story maps](/assets/images/jupytergis-story-maps.gif)
+:::::
+::::::::
+
+
+## Get involved
+
+::: numbered
+1. Chat with us on the [Jupyter Zulip](https://jupyter.zulipchat.com/#narrow/channel/471314-geojupyter)
+2. Join a [hackathon or community meeting](https://geojupyter.org/calendar)
+3. [Report bugs, request features](https://github.com/geojupyter/jupytergis/issues), open pull requests
+4. [Sign up for an interview](https://geojupyter.org/interviews/sign-up) about your use of GIS
+:::
+
+<a class="cta" href="https://notebook.link/github/geojupyter/jupytergis">
+  <img src="assets/images/notebook-link-logo.svg" alt="" class="notebook-link-logo" />
+  Try JupyterGIS in your browser
+</a>
+
+
+# Thank you {.section-slide background-color="#0e1f26"}
+
+::: section-sub
+[jupytergis.readthedocs.io](https://jupytergis.readthedocs.io)<br/>
+[github.com/geojupyter/jupytergis](https://github.com/geojupyter/jupytergis)
+:::

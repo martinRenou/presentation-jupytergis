@@ -1,17 +1,13 @@
 [workspace]
-authors = [
-  "Martin Renou",
-  "Guillaume Eynard-Bontemps",
-]
+authors = ["Martin Renou"]
 channels = ["conda-forge"]
-name = "compute-paris2026"
+name = "presentation-jupytergis"
 platforms = ["linux-64"]
 version = "0.1.0"
 
 [tasks]
 render = "quarto render --fail-if-warnings"
 preview = "quarto preview"
-jupyterlab = "docker compose -f docker/compose.yml up"
 
 [dependencies]
 quarto = ">=1.9.38,<2"

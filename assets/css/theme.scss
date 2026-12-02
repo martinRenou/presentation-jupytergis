@@ -1,0 +1,314 @@
+/*-- scss:defaults --*/
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+// Palette, derived from the JupyterGIS logo
+$ink: #0e1f26;
+$ink-2: #16303a;
+$paper: #f6f5f1;
+$paper-2: #ebe9e2;
+$teal: #1c7690;
+$teal-light: #2d93ad;
+$mint: #87d68d;
+$muted: #5b6b70;
+
+$body-bg: $paper;
+$body-color: $ink;
+$link-color: $teal;
+$selection-bg: $mint;
+
+$font-family-sans-serif: "Inter", system-ui, sans-serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, monospace;
+$presentation-font-size-root: 30px;
+$presentation-line-height: 1.45;
+
+$presentation-heading-font: "Inter Tight", "Inter", system-ui, sans-serif;
+$presentation-heading-color: $ink;
+$presentation-heading-font-weight: 600;
+$presentation-heading-letter-spacing: -0.02em;
+$presentation-heading-text-transform: none;
+$presentation-h1-font-size: 2.6em;
+$presentation-h2-font-size: 1.55em;
+$presentation-h3-font-size: 0.8em;
+
+$code-block-bg: $paper-2;
+$code-block-border-color: transparent;
+$code-block-font-size: 0.58em;
+$code-color: $teal;
+$code-bg: transparent;
+
+/*-- scss:rules --*/
+
+// ---------- Content slides ----------
+.reveal .slides section h2 {
+  margin-bottom: 0.9em;
+}
+
+.reveal .slides section h3 {
+  font-family: $font-family-monospace;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $muted;
+  margin-bottom: 0.6em;
+}
+
+.reveal strong {
+  font-weight: 600;
+}
+
+.reveal a {
+  text-decoration: none;
+  border-bottom: 1px solid rgba($teal, 0.35);
+}
+
+.reveal ul li::marker {
+  color: $teal-light;
+}
+
+.reveal div.sourceCode {
+  border-radius: 10px;
+  border: none;
+}
+
+.reveal div.sourceCode pre code {
+  padding: 0.9em 1.1em;
+}
+
+.reveal .lead p {
+  font-size: 0.95em;
+  color: $ink;
+  max-width: 28em;
+}
+
+.reveal .muted {
+  color: $muted;
+}
+
+// Numbered feature list (01, 02, ...)
+.reveal .numbered ol {
+  list-style: none;
+  counter-reset: item;
+  margin: 0;
+  padding: 0;
+}
+
+.reveal .numbered ol li {
+  counter-increment: item;
+  position: relative;
+  padding: 0.4em 0 0.4em 2.6em;
+  margin: 0;
+  border-top: 1px solid rgba($ink, 0.12);
+  font-size: 0.85em;
+}
+
+.reveal .numbered ol li:last-child {
+  border-bottom: 1px solid rgba($ink, 0.12);
+}
+
+.reveal .numbered ol li::before {
+  content: counter(item, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  font-family: $font-family-monospace;
+  font-size: 0.7em;
+  color: $teal-light;
+}
+
+.reveal .numbered {
+  margin-bottom: 0.8em;
+}
+
+// Status lists (QGIS support)
+.reveal .status-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 1fr;
+  gap: 0.8em;
+  margin-top: 1.2em;
+  font-size: 0.6em;
+}
+
+.reveal .status-grid > div {
+  background: #fff;
+  border-radius: 10px;
+  padding: 0.8em 1em;
+  border-top: 4px solid $mint;
+}
+
+.reveal .status-grid > div.warn {
+  border-top-color: #e8b04a;
+}
+
+.reveal .status-grid > div.no {
+  border-top-color: #d9694f;
+}
+
+.reveal .status-grid p {
+  margin: 0;
+}
+
+.reveal .status-grid ul {
+  margin: 0.3em 0 0 1em;
+}
+
+.reveal .status-grid .label {
+  font-family: $font-family-monospace;
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $muted;
+}
+
+// Media
+.reveal video.r-stretch {
+  display: block;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+
+.reveal .slides img {
+  border-radius: 8px;
+}
+
+.reveal .caption,
+.reveal figcaption {
+  font-size: 0.6em;
+  color: $muted;
+  text-align: center;
+}
+
+.reveal .gif-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6em 1em;
+}
+
+.reveal .gif-grid figure,
+.reveal .gif-grid p {
+  margin: 0;
+}
+
+.reveal .gif-grid figcaption,
+.reveal .gif-grid .caption {
+  font-size: 0.5em !important;
+  margin-top: 0.2em;
+}
+
+.reveal .gif-grid img {
+  max-height: 190px;
+  width: 100%;
+  object-fit: cover;
+}
+
+// ---------- Dark slides (title, sections, closing) ----------
+.reveal .slides section.has-dark-background,
+.reveal .slides section.has-dark-background h1,
+.reveal .slides section.has-dark-background h2,
+.reveal .slides section.has-dark-background p {
+  color: $paper;
+}
+
+.reveal .slides section.has-dark-background a {
+  color: $mint;
+  border-bottom-color: rgba($mint, 0.4);
+}
+
+.reveal .slides section.section-slide {
+  text-align: left;
+}
+
+.reveal .slides section.section-slide h1 {
+  font-size: 2.4em;
+  font-weight: 600;
+  max-width: 14em;
+}
+
+.reveal .slides section .section-number {
+  display: block;
+  font-family: $font-family-monospace;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  font-size: 0.3em;
+  color: $mint;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.6em;
+}
+
+.reveal .slides section .section-sub p {
+  font-size: inherit;
+}
+
+.reveal .slides section .section-sub,
+.reveal .slides section .section-sub p {
+  font-size: 0.95em;
+  color: rgba($paper, 0.6);
+  max-width: 26em;
+}
+
+// Title slide
+#title-slide {
+  text-align: left;
+}
+
+#title-slide .title {
+  font-size: 3.4em;
+  font-weight: 700;
+  color: $paper;
+  letter-spacing: -0.03em;
+}
+
+#title-slide .subtitle {
+  font-family: $font-family-sans-serif;
+  font-size: 1.1em;
+  font-weight: 400;
+  color: $mint;
+  margin-top: 0.2em;
+}
+
+#title-slide .quarto-title-authors {
+  justify-content: flex-start;
+  margin-top: 2.5em;
+}
+
+#title-slide .quarto-title-author-name,
+#title-slide .quarto-title-affiliation {
+  color: rgba($paper, 0.75);
+}
+
+#title-slide .quarto-title-author {
+  padding-left: 0;
+}
+
+// Footer and slide number
+.reveal .footer {
+  font-size: 0.42em !important;
+  color: $muted;
+}
+
+.reveal .footer a {
+  border-bottom: none;
+  color: $muted;
+}
+
+.reveal .slide-number a {
+  border-bottom: none;
+  color: inherit;
+}
+
+.reveal .slide-number {
+  font-family: $font-family-monospace;
+  background: transparent !important;
+  color: $muted !important;
+  font-size: 0.5em !important;
+}
+
+.reveal.has-dark-background .footer,
+.reveal.has-dark-background .footer a,
+.reveal.has-dark-background .slide-number {
+  color: rgba($paper, 0.5) !important;
+}
+
+.reveal .progress {
+  color: $teal-light;
+}

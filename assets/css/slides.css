@@ -1,30 +1,4 @@
-#title-slide .title {
-  font-size: 1.3em;
-  line-height: 1.2;
-}
-
-.caption, figcaption {
-  margin: auto;
-  text-align: center;
-}
-
-section.even-smaller-header h2 {
-  font-size: 1.75em !important;
-}
-
-.elevator-pitch {
-  text-align: center;
-}
-
-.elevator-pitch hr {
-  width: 50%;
-  margin: auto;
-}
-
-.jupyter-orange {
-  color: #F37636;
-  font-weight: bold;
-}
+/* Layout helpers used by slides.md. Colors and typography live in theme.scss. */
 
 .evenly-spaced {
   height: 80%;
@@ -33,31 +7,84 @@ section.even-smaller-header h2 {
   justify-content: space-around;
 }
 
-h3 {
-  opacity: 0.7;
+/* About me */
+.reveal .about {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2em;
+  align-items: center;
 }
 
+.reveal .about dl {
+  margin: 0;
+  font-size: 0.8em;
+}
+
+.reveal .about dt {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #5b6b70;
+  margin-top: 1em;
+}
+
+.reveal .about dd {
+  margin: 0.15em 0 0;
+}
+
+/* Funding / team */
 .reveal .funding-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
-  margin-bottom: 1rem;
+  padding: 0.6em 0;
+  border-top: 1px solid rgba(14, 31, 38, 0.12);
+  font-size: 0.8em;
 }
 
-.reveal .funding-item > div {
-  flex: 1;
+.reveal .funding-item p {
+  margin: 0;
 }
 
 .reveal .funding-logo {
   object-fit: contain;
   flex-shrink: 0;
+  background: #fff;
+  padding: 10px 16px;
+  border-radius: 10px !important;
 }
 
 .reveal .esa-logo {
-  width: 250px;
+  width: 220px;
 }
 
 .reveal .cnes-logo {
-  width: 150px;
+  width: 140px;
+}
+
+.reveal .partners {
+  font-size: 0.8em;
+  padding-top: 0.6em;
+  border-top: 1px solid rgba(14, 31, 38, 0.12);
+}
+
+/* Notebook.link call to action */
+.reveal a.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.45em 0.9em;
+  border-radius: 999px;
+  border: 1px solid rgba(28, 118, 144, 0.4);
+  font-size: 0.75em;
+  font-weight: 500;
+}
+
+.reveal .notebook-link-logo {
+  height: 1.3em;
+  width: auto;
+  vertical-align: middle;
+  border-radius: 0 !important;
 }
