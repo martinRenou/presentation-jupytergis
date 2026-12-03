@@ -14,7 +14,9 @@ format:
   revealjs:
     theme: ["default", "assets/css/theme.scss"]
     css: "assets/css/slides.css"
-    include-after-body: "assets/js/videos.html"
+    include-after-body:
+      - "assets/js/videos.html"
+      - "assets/js/github-link.html"
     highlight-style: "github"
     code-line-numbers: false
     footer: "[jupytergis.readthedocs.io](https://jupytergis.readthedocs.io) · [github.com/geojupyter/jupytergis](https://github.com/geojupyter/jupytergis)"
