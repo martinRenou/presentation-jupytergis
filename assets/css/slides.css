@@ -234,3 +234,31 @@
   color: #5b6b70;
   margin-top: 1em;
 }
+
+.reveal .slides section .thanks-qrcode {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 320px;
+  text-align: center;
+}
+
+.reveal .slides section .thanks-qrcode img {
+  display: block;
+  width: 320px;
+  height: 320px;
+  padding: 16px;
+  margin: 0;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.reveal .slides section .thanks-qrcode a {
+  display: block;
+  margin-top: 0.6em;
+  font-size: 0.4em;
+  color: rgba(255, 255, 255, 0.6);
+  border-bottom: none;
+}

@@ -809,6 +809,11 @@ A red "HTTP 500" toast may flash: one tile failed on the backend and was retried
 
 # Thank you {.section-slide background-color="#0e1f26"}
 
+<div class="thanks-qrcode">
+  <img src="assets/images/qrcode.png" alt="QR code linking to the slides" class="nostretch" />
+  <a href="https://martinrenou.github.io/presentation-jupytergis">Slides: martinrenou.github.io/presentation-jupytergis</a>
+</div>
+
 ::: section-sub
 [jupytergis.readthedocs.io](https://jupytergis.readthedocs.io)<br/>
 [github.com/geojupyter/jupytergis](https://github.com/geojupyter/jupytergis)
