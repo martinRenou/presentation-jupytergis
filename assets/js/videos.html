@@ -1,0 +1,27 @@
+<script>
+  // Default playback speed for videos with a data-playback-rate attribute.
+  // defaultPlaybackRate survives reloads; the speed can still be changed from the controls.
+  document.querySelectorAll("video[data-playback-rate]").forEach((video) => {
+    const rate = parseFloat(video.dataset.playbackRate);
+    video.defaultPlaybackRate = rate;
+    video.playbackRate = rate;
+  });
+
+  // Space bar: play/pause the video of the current slide, if there is one.
+  // On slides without a video, it keeps its usual "next" behavior.
+  Reveal.configure({
+    keyboard: {
+      32: () => {
+        const video = Reveal.getCurrentSlide().querySelector("video");
+        if (!video) {
+          Reveal.next();
+          return;
+        }
+        // A focused video (after clicking its controls) already handles the space bar natively.
+        if (document.activeElement === video) return;
+        if (video.paused) video.play();
+        else video.pause();
+      },
+    },
+  });
+</script>
