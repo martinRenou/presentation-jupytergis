@@ -7,20 +7,20 @@
     video.playbackRate = rate;
   });
 
-  // Space bar: play/pause the video of the current slide, if there is one.
+  // Space bar: play/pause the videos of the current slide, if there are any.
   // On slides without a video, it keeps its usual "next" behavior.
   Reveal.configure({
     keyboard: {
       32: () => {
-        const video = Reveal.getCurrentSlide().querySelector("video");
-        if (!video) {
+        const videos = [...Reveal.getCurrentSlide().querySelectorAll("video")];
+        if (videos.length === 0) {
           Reveal.next();
           return;
         }
         // A focused video (after clicking its controls) already handles the space bar natively.
-        if (document.activeElement === video) return;
-        if (video.paused) video.play();
-        else video.pause();
+        if (videos.includes(document.activeElement)) return;
+        const anyPlaying = videos.some((video) => !video.paused);
+        videos.forEach((video) => (anyPlaying ? video.pause() : video.play()));
       },
     },
   });

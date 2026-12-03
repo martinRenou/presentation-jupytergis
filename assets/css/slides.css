@@ -142,3 +142,34 @@
   color: #2d93ad;
   font-size: 1.4em;
 }
+
+/* Video medley ("And more") */
+.reveal .video-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1em;
+  margin-top: 0.2em;
+}
+
+.reveal .video-grid figure {
+  margin: 0;
+}
+
+.reveal .video-grid video {
+  width: 100%;
+  display: block;
+  border-radius: 10px;
+}
+
+.reveal .video-grid figcaption {
+  font-size: 0.55em;
+  color: #0e1f26;
+  text-align: left;
+  margin-top: 0.5em;
+}
+
+.reveal .also p {
+  font-size: 0.6em;
+  color: #5b6b70;
+  margin-top: 1em;
+}

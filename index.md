@@ -31,12 +31,22 @@ format:
 ::: {}
 <dl>
   <dt>Role</dt>
-  <dd>Technical Director at <a href="https://quantstack.net">QuantStack</a></dd>
-  <dt>Maintainer & contributor</dt>
+  <dd>Technical Director at <a href="https://quantstack.net">QuantStack</a>, since 2018</dd>
+  <dt>Project Jupyter</dt>
+  <dd>Software Steering Council, representing Voilà · Jupyter Distinguished Contributor</dd>
+  <dt>Co-created</dt>
+  <dd>
+    <a href="https://github.com/voila-dashboards/voila">Voilà</a>,
+    <a href="https://github.com/jupyter-xeus/xeus-python">xeus-python</a>,
+    <a href="https://github.com/jupyter-widgets-contrib/ipycanvas">ipycanvas</a>
+  </dd>
+  <dt>Maintainer</dt>
   <dd>
     <a href="https://github.com/geojupyter/jupytergis">JupyterGIS</a>,
     <a href="https://github.com/jupyterlite">JupyterLite</a>,
-    <a href="https://github.com/jupyter-widgets">Jupyter Widgets</a>,
+    <a href="https://github.com/jupyter-widgets/ipywidgets">ipywidgets</a>,
+    <a href="https://github.com/jupyter-widgets/ipyleaflet">ipyleaflet</a>,
+    <a href="https://github.com/bqplot/bqplot">bqplot</a>,
     <a href="https://github.com/jupytercad">JupyterCAD</a>,
     <a href="https://conda-forge.org/">conda-forge</a>
   </dd>
@@ -479,6 +489,28 @@ Limitation: computation still happens at full resolution, no use of overviews ye
 :::
 
 
+## Snow in the Pyrenees, 2024 vs 2022
+
+<video class="r-stretch" src="assets/videos/jupytergis-tiler.mp4" controls muted loop playsinline data-autoplay></video>
+
+::: footer
+Local JupyterLab with a Python kernel: Jupyter Tiler needs a real kernel
+:::
+
+:::notes
+Sentinel-2 L2A from the Planetary Computer STAC catalog, over Andorra, Cerdanya and
+Ariège, late April to late June. Lazy Dask arrays (odc-stac), about 7400 x 2900 pixels
+at 20 m.
+
+- NDSI 2024, as a viridis layer, straight from the DataArray
+- Snow mask (NDSI > 0.4): 2024 in blue, 2022 in orange, with a custom colormap
+- The map sits next to the notebook (doc.sidecar)
+- Result: 1,328 km² of snow in 2024 vs 355 km² in 2022
+
+Nothing exported to GeoTIFF: the kernel serves the tiles through jupyter-server-proxy.
+Long computations are cut from the video.
+:::
+
 # <span class="section-number">07</span>Story maps {.section-slide background-color="#0e1f26"}
 
 ::: section-sub
@@ -523,8 +555,13 @@ JupyterLab interface. Scrolling the page drives the map from one segment to the 
 
 <video class="r-stretch" src="assets/videos/jupytergis-announcement-specta.mp4" controls muted loop playsinline data-autoplay></video>
 
+<a class="cta" href="https://notebook.link/@martinRenou/jupytergis-announcement">
+  <img src="assets/images/notebook-link-logo.svg" alt="" class="notebook-link-logo" />
+  Read it on Notebook.link
+</a>
+
 ::: footer
-[notebook.link/@martinRenou/jupytergis-announcement](https://notebook.link/@martinRenou/jupytergis-announcement)
+Presented with Specta, on Notebook.link
 :::
 
 :::notes
@@ -618,7 +655,7 @@ with Python compiled to WebAssembly.
 :::
 
 :::fragment
-**Every screencast in this talk ran in JupyterLite**, on Notebook.link.
+**Every screencast in this talk ran in JupyterLite**, on Notebook.link, except Jupyter Tiler.
 :::
 
 ::: notes
@@ -655,14 +692,36 @@ Then: demo time.
 :::
 
 
-## And more
+## And more {.nostretch}
 
-::: numbered
-1. **STAC** catalog search
-2. **OpenEO** process graphs, with a graphical editor
-3. Hillshade, terrain, heatmaps
-4. **GDAL** processing in the browser
-5. AI skills with Jupyter AI
+<div class="video-grid">
+<figure>
+<video src="assets/videos/jupytergis-processing.mp4" controls muted loop playsinline data-autoplay></video>
+<figcaption><strong>GDAL processing</strong>, in the browser: buffer around airports</figcaption>
+</figure>
+<figure>
+<video src="assets/videos/jupytergis-openeo.mp4" controls muted loop playsinline data-autoplay></video>
+<figcaption><strong>openEO</strong>: a snow classifier, computed tile by tile on the backend</figcaption>
+</figure>
+</div>
+
+::: also
+Also: **STAC** catalog search · **hillshade** and terrain · an **openEO** graph editor · AI skills with **Jupyter AI**
+:::
+
+::: footer
+Running in JupyterLite, on Notebook.link
+:::
+
+:::notes
+Left: right-click a layer, Processing, Buffer. GDAL (ogr2ogr compiled to WebAssembly)
+computes it in about a second, with no server. The buffers look like ovals because the
+distance is in degrees, stretched by Web Mercator.
+
+Right: a notebook builds an openEO process graph (NDSI/NDVI snow classifier on
+Sentinel-2 over the Pyrenees, CDSE backend) and adds it with add_openeo_tile_layer.
+The backend computes each tile on demand; long waits are cut from the video.
+A red "HTTP 500" toast may flash: one tile failed on the backend and was retried.
 :::
 
 
