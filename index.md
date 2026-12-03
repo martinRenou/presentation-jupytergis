@@ -69,7 +69,8 @@ Runs in JupyterLab, Jupyter Notebook and JupyterLite. No desktop install.
 2. **Many geo formats**, local or remote
 3. **QGIS project** import and export
 4. A **Python API** to build and edit maps from notebooks
-5. Runs **fully in the browser** with JupyterLite
+5. **Story maps**: tell a story with your map
+6. Runs **fully in the browser** with JupyterLite
 :::
 
 ```bash
@@ -77,7 +78,7 @@ pip install jupytergis   # or: mamba install -c conda-forge jupytergis
 ```
 
 :::notes
-These five points are the outline of the talk.
+These six points are the outline of the talk.
 :::
 
 
@@ -399,7 +400,62 @@ Limitation: computation still happens at full resolution, no use of overviews ye
 :::
 
 
-# <span class="section-number">05</span>In the browser {.section-slide background-color="#0e1f26"}
+# <span class="section-number">05</span>Story maps {.section-slide background-color="#0e1f26"}
+
+::: section-sub
+Turn a map into a scrolling narrative, and share it as a web page.
+:::
+
+
+## Build a story map
+
+<video class="r-stretch" src="assets/videos/jupytergis-story.mp4" controls muted loop playsinline data-autoplay></video>
+
+::: footer
+Running in JupyterLite, on Notebook.link
+:::
+
+:::notes
+Built from scratch in the Story Editor: satellite basemap, Natural Earth rivers styled
+in cyan, then a six-segment "Vertical Scroll" story about the Rhine.
+
+Each segment saves a map view, and can add a title, photos and markdown, and override
+layer visibility and symbology. Text-only segments are full-screen markdown chapters.
+
+The recording is about 4.5 minutes long: scrub through it rather than playing it all.
+:::
+
+
+## Present it with Specta
+
+<video class="r-stretch" src="assets/videos/jupytergis-story-specta.mp4" controls muted loop playsinline data-autoplay></video>
+
+::: footer
+The Rhine story, presented with Specta on Notebook.link
+:::
+
+:::notes
+Specta renders notebooks and JupyterGIS documents as clean web apps, without the
+JupyterLab interface. Scrolling the page drives the map from one segment to the next.
+:::
+
+
+## Our release notes are a story map
+
+<video class="r-stretch" src="assets/videos/jupytergis-announcement-specta.mp4" controls muted loop playsinline data-autoplay></video>
+
+::: footer
+[notebook.link/@martinRenou/jupytergis-announcement](https://notebook.link/@martinRenou/jupytergis-announcement)
+:::
+
+:::notes
+The JupyterGIS 0.16 announcement is itself a JupyterGIS story map, presented with Specta.
+It covers the redesigned story maps, OpenEO layers, Xarray layers via Jupyter Tiler and the
+new symbology model.
+:::
+
+
+# <span class="section-number">06</span>In the browser {.section-slide background-color="#0e1f26"}
 
 ::: section-sub
 JupyterLite: Jupyter on WebAssembly, no server needed.
@@ -472,21 +528,13 @@ Shapefile / GeoParquet / GeoPackage / GeoZarr / OpenEO sources.
 
 ## And more
 
-::::::::columns
-:::::{.column width=45%}
-- **Story maps** (scrollytelling)
-- **STAC** catalog search
-- **OpenEO** process graphs
-- **Xarray** layers via Jupyter Tiler
-- Hillshade, terrain, heatmaps
-- **GDAL** processing in the browser
-- AI skills with Jupyter AI
-:::::
-
-:::::{.column width=55%}
-![Story maps](/assets/images/jupytergis-story-maps.gif)
-:::::
-::::::::
+::: numbered
+1. **STAC** catalog search
+2. **OpenEO** process graphs, with a graphical editor
+3. Hillshade, terrain, heatmaps
+4. **GDAL** processing in the browser
+5. AI skills with Jupyter AI
+:::
 
 
 ## Get involved
