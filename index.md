@@ -20,8 +20,8 @@ format:
     footer: "[jupytergis.readthedocs.io](https://jupytergis.readthedocs.io) · [github.com/geojupyter/jupytergis](https://github.com/geojupyter/jupytergis)"
     auto-stretch: true
     slide-number: "c/t"
-    transition: "fade"
-    transition-speed: "fast"
+    transition: "none"
+    background-transition: "none"
     center: false
 ---
 
@@ -243,12 +243,24 @@ Open a QGIS project and edit it together, in real time.
 
 ## Open and save QGIS projects
 
-The `jupytergis-qgis` server extension reads and writes `.qgs` / `.qgz` files.
+QGIS projects (`.qgs`, `.qgz`) are **first-class documents**, just like `.jGIS` files.
+
+::::::::columns
+:::::{.column width=55%}
+- **Open them in the UI**, like any file
+- **Collaborate** on them in real time
+- **Export** any `.jGIS` document to QGIS
+:::::
+
+:::::{.column width=45%}
+Or from Python:
 
 ```python
-doc = GISDocument("project.qgz")      # import a QGIS project
-doc.export_to_qgis("exported.qgz")    # export a JupyterGIS document
+doc = GISDocument("project.qgz")
+doc.export_to_qgis("exported.qgz")
 ```
+:::::
+::::::::
 
 :::{.fragment .status-grid}
 ::: {}
@@ -277,6 +289,11 @@ doc.export_to_qgis("exported.qgz")    # export a JupyterGIS document
 :::
 
 :::notes
+Not only the Python API: the jupytergis-qgis extension registers .qgs/.qgz as a
+collaborative document type. Double-click a QGIS project and several people can edit it
+together, as with .jGIS files, and it is saved back as a QGIS project. Export to QGIS is
+also a command in the UI.
+
 The goal isn't to replace QGIS but to work alongside it: open a colleague's QGIS
 project in Jupyter, collaborate on it, send it back.
 :::
@@ -613,9 +630,9 @@ Next slide: Notebook.link, then demo time.
 JupyterLite, with **your projects saved in the cloud**. Open a link, the notebook runs.
 
 ::: numbered
-1. **Customize your environment**: conda packages from emscripten-forge, solved in the browser
-2. **Build your content**: notebooks, maps and dashboards, with persistent storage
-3. **Ship it with a link**: full JupyterLab view, a single document, or a presentation view
+1. **Customize your environment**: conda packages from emscripten-forge, solved in the browser, locked
+2. **Build your content**: notebooks, data files, maps and dashboards, with persistent storage
+3. **Ship it with a link**: one simple link to share with others: full JupyterLab view, a single document, or a presentation view
 :::
 
 <a class="cta" href="https://notebook.link/github/geojupyter/jupytergis/lab/?path=examples%2Ffrance_hiking.jGIS">
