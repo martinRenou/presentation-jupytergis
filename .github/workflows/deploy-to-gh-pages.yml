@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: "Checkout"
         uses: "actions/checkout@v4"
+        with:
+          lfs: true  # videos are stored with Git LFS
 
       - uses: "prefix-dev/setup-pixi@v0.8.14"
 
