@@ -65,14 +65,15 @@ Flagship project of the GeoJupyter community.
 Runs in JupyterLab, Jupyter Notebook and JupyterLite.
 :::
 
-::: numbered
+::: {.numbered .two-col}
 1. Real-time **collaborative** map editing
 2. **Many geo formats**, local or remote
 3. **QGIS project** import and export
-4. **Python and R APIs** to build and edit maps from notebooks
-5. **Live tiles** from Xarray computations with Jupyter Tiler
+4. **Python and R APIs** to script maps
+5. **Live tiles** from Xarray, with Jupyter Tiler
 6. **Story maps**: tell a story with your map
-7. Runs **fully in the browser** with JupyterLite
+7. A new **GPU rendering engine**, with 3D
+8. Runs **fully in the browser**
 :::
 
 ```bash
@@ -80,7 +81,7 @@ pip install jupytergis   # or: mamba install -c conda-forge jupytergis
 ```
 
 :::notes
-These seven points are the outline of the talk.
+These eight points are the outline of the talk.
 :::
 
 
@@ -516,41 +517,14 @@ new symbology model.
 :::
 
 
-# <span class="section-number">08</span>In the browser {.section-slide background-color="#0e1f26"}
+# <span class="section-number">08</span>A new rendering engine {.section-slide background-color="#0e1f26"}
 
 ::: section-sub
-JupyterLite: Jupyter on WebAssembly, no server needed.
+MapLibre + deck.gl: GPU rendering, and maps in 3D.
 :::
 
 
-## JupyterLite
-
-[JupyterLite](https://jupyterlite.readthedocs.io) runs Jupyter **entirely in the browser**,
-with Python compiled to WebAssembly.
-
-:::incremental
-- Zero install: share a link, it just works
-- Static hosting: GitHub Pages, Read the Docs...
-- JupyterGIS's Python API works in the in-browser Python kernel
-- Without a server: no real-time collaboration (yet? 😉), no QGIS import/export (yet!), no server-side tiling (yet?)
-:::
-
-:::fragment
-**Every screencast in this talk ran in JupyterLite**, on Notebook.link.
-:::
-
-<a class="cta" href="https://notebook.link/github/geojupyter/jupytergis/lab/?path=examples%2Ffrance_hiking.jGIS">
-  <img src="assets/images/notebook-link-logo.svg" alt="" class="notebook-link-logo" />
-  Try JupyterGIS on Notebook.link
-</a>
-
-:::notes
-Notebook.link is built on JupyterLite and makes it one click to open any GitHub repo
-in the browser.
-:::
-
-
-## A new rendering engine: MapLibre + deck.gl
+## From OpenLayers to MapLibre + deck.gl
 
 [Feature preview]{.badge}
 
@@ -584,6 +558,83 @@ Still WIP, available as a feature preview. OpenLayers remains the default.
 
 Not yet supported in the MapLibre adapter: story maps, draw tool, layer comparison,
 Shapefile / GeoParquet / GeoPackage / GeoZarr / OpenEO sources.
+:::
+
+
+## 3D in action {#deckgl-3d}
+
+<video class="r-stretch" src="assets/videos/jupytergis-3d.mp4" controls muted loop playsinline data-autoplay></video>
+
+::: footer
+MapLibre + deck.gl adapter, running in JupyterLite on Notebook.link
+:::
+
+:::notes
+About 4,600 Vancouver city blocks (GeoJSON from the deck.gl examples), extruded with
+deck.gl on a tilted dark basemap. The document uses the MapLibre adapter.
+
+- Height comes from the new "elevation" encoding: sqrt(valuePerSqm) * 6, a Vega expression
+- Edit Symbology: color the blocks by "growth" with a Viridis color map (quantile classes)
+- Edit Symbology again: switch the elevation expression to Python, valuePerSqm ** 0.5 * 20
+
+All in the UI, all in the browser: GPU rendering keeps it smooth while the camera rotates.
+:::
+
+
+# <span class="section-number">09</span>In the browser {.section-slide background-color="#0e1f26"}
+
+::: section-sub
+JupyterLite: Jupyter on WebAssembly, no server needed.
+:::
+
+
+## JupyterLite
+
+[JupyterLite](https://jupyterlite.readthedocs.io) runs Jupyter **entirely in the browser**,
+with Python compiled to WebAssembly.
+
+:::incremental
+- Zero install: share a link, it just works
+- Static hosting: GitHub Pages, Read the Docs...
+- JupyterGIS's Python API works in the in-browser Python kernel
+- Without a server: no real-time collaboration (yet? 😉), no QGIS import/export (yet!), no server-side tiling (yet?)
+:::
+
+:::fragment
+**Every screencast in this talk ran in JupyterLite**, on Notebook.link.
+:::
+
+::: notes
+Next slide: Notebook.link, then demo time.
+:::
+
+## Notebook.link
+
+JupyterLite, with **your projects saved in the cloud**. Open a link, the notebook runs.
+
+::: numbered
+1. **Customize your environment**: conda packages from emscripten-forge, solved in the browser
+2. **Build your content**: notebooks, maps and dashboards, with persistent storage
+3. **Ship it with a link**: full JupyterLab view, a single document, or a presentation view
+:::
+
+<a class="cta" href="https://notebook.link/github/geojupyter/jupytergis/lab/?path=examples%2Ffrance_hiking.jGIS">
+  <img src="assets/images/notebook-link-logo.svg" alt="" class="notebook-link-logo" />
+  Try JupyterGIS on Notebook.link
+</a>
+
+:::notes
+Built by QuantStack on JupyterLite. Any public GitHub repo opens with
+notebook.link/github/<org>/<repo>, which is how the link above works.
+
+- Kernels for Python, R, C++ and GNU Octave (xeus), plus an in-browser terminal
+- Environments are solved client-side with mambajs (rattler), packages hosted on prefix.dev
+- A CORS proxy lets remote data "just work": the GeoTIFF screencast reads a Copernicus
+  bucket that sends no CORS headers
+- Presentation view is Specta, as in the story map slides
+- Remote kernels (linux-64) for packages that don't build for WebAssembly
+
+Then: demo time.
 :::
 
 

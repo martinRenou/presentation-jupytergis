@@ -312,3 +312,21 @@ $code-bg: transparent;
 .reveal .progress {
   color: $teal-light;
 }
+
+// Two-column numbered list (outline slide), filled column by column
+.reveal .numbered.two-col ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(4, auto);
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1.6em;
+  border-bottom: 1px solid rgba($ink, 0.12);
+}
+
+.reveal .numbered.two-col ol li {
+  font-size: 0.75em;
+}
+
+.reveal .numbered.two-col ol li:last-child {
+  border-bottom: none;
+}
