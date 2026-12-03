@@ -163,7 +163,7 @@ collaborator".
 <video class="r-stretch" src="assets/videos/jupytergis-collab-cursors.mp4" controls muted loop playsinline data-autoplay></video>
 
 ::: footer
-Plain JupyterLab with jupyter-collaboration: Léa on the left, Hugo on the right
+JupyterGIS with jupyter-collaboration: Léa on the left, Hugo on the right
 :::
 
 :::notes
@@ -177,7 +177,7 @@ pointer live, with a name tag in their color.
 <video class="r-stretch" src="assets/videos/jupytergis-collab-follow.mp4" controls muted loop playsinline data-autoplay></video>
 
 ::: footer
-Plain JupyterLab with jupyter-collaboration: Léa on the left, Hugo on the right
+JupyterGIS with jupyter-collaboration: Léa on the left, Hugo on the right
 :::
 
 :::notes
@@ -192,7 +192,7 @@ to stop following.
 <video class="r-stretch" src="assets/videos/jupytergis-collab-edit.mp4" controls muted loop playsinline data-autoplay></video>
 
 ::: footer
-Plain JupyterLab with jupyter-collaboration: Léa on the left, Hugo on the right
+JupyterGIS with jupyter-collaboration: Léa on the left, Hugo on the right
 :::
 
 :::notes
@@ -206,7 +206,7 @@ hot. Léa's map and legend update at the same moment: the document is a shared C
 <video class="r-stretch" src="assets/videos/jupytergis-collab-annotate.mp4" controls muted loop playsinline data-autoplay></video>
 
 ::: footer
-Plain JupyterLab with jupyter-collaboration: Léa on the left, Hugo on the right
+JupyterGIS with jupyter-collaboration: Léa on the left, Hugo on the right
 :::
 
 :::notes
