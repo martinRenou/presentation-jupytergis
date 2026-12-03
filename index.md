@@ -509,24 +509,46 @@ GeoTIFF first.
 :::
 
 
-## How it works
+## How it works {.nostretch}
 
-::: flow
-<div class="flow-step"><span class="label">Kernel</span>Xarray / Dask computation</div>
-<div class="flow-arrow">→</div>
-<div class="flow-step"><span class="label">In-kernel tile server</span>TiTiler computes each tile on request</div>
-<div class="flow-arrow">→</div>
-<div class="flow-step"><span class="label">JupyterGIS</span>Raster layer</div>
-:::
+<div class="seq">
+<div class="seq-lane browser">Browser · JupyterGIS map</div>
+<div></div>
+<div class="seq-lane kernel">Python kernel · TiTiler + Xarray</div>
 
-:::incremental
-- **Only what is on screen gets computed.** Pan or zoom, and new tiles are computed on the fly
-- The tile server runs **inside the kernel**, next to the data
-- Built on [TiTiler](https://developmentseed.org/titiler/) by Development Seed
-- Needs a real kernel: not available in JupyterLite
+<div class="seq-step browser fragment" data-fragment-index="1"><span class="n">1</span>The map <strong>asks for a tile</strong>: one small square of the world, at one zoom level</div>
+<div class="seq-msg right fragment" data-fragment-index="1"><code>GET …/10/516/378.png</code><span class="arrow"></span><span class="via">through the Jupyter server proxy</span></div>
+<div></div>
+
+<div></div><div></div>
+<div class="seq-step kernel fragment" data-fragment-index="2"><span class="n">2</span><strong>TiTiler receives the request</strong>, inside the kernel, next to your data</div>
+
+<div></div><div></div>
+<div class="seq-step kernel fragment" data-fragment-index="3"><span class="n">3</span><strong>Xarray computes that area only</strong>, at that resolution: lazy Dask, nothing else is read</div>
+
+<div></div>
+<div class="seq-msg left fragment" data-fragment-index="4"><code>PNG, 256 × 256 px</code><span class="arrow"></span></div>
+<div class="seq-step kernel fragment" data-fragment-index="4"><span class="n">4</span><strong>TiTiler responds</strong> with the tile, colored with your colormap</div>
+
+<div class="seq-step browser fragment" data-fragment-index="5"><span class="n">5</span><strong>You get the tile</strong> on the map. Pan or zoom: new tiles, same loop</div>
+<div></div><div></div>
+</div>
+
+::: {.muted .fragment}
+Only what is on screen gets computed · Built on [TiTiler](https://developmentseed.org/titiler/) by Development Seed, via [jupyter-tiler](https://github.com/geojupyter/jupyter-tiler) · Needs a real kernel: not in JupyterLite
 :::
 
 :::notes
+Walk through the loop step by step (one click per step):
+
+1. The map needs a tile: z/x/y is a square of the world at a zoom level (here zoom 10, over
+   the Pyrenees). The request goes through the Jupyter server proxy, so it also works on
+   JupyterHub, not only on localhost.
+2. TiTiler is a web server running in a thread of the kernel, so it sees your variables.
+3. Xarray slices the DataArray to that square, at that resolution, and Dask computes only that.
+4. TiTiler applies the colormap and sends back a PNG.
+5. The map draws it. Every pan or zoom triggers the same loop for the new tiles.
+
 The tile server is registered as a raster source in the document, so collaborators
 see the layer too.
 

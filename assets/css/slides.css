@@ -109,38 +109,99 @@
   color: #5b6b70;
 }
 
-/* Pipeline diagram (Jupyter Tiler) */
-.reveal .flow {
-  display: flex;
-  align-items: stretch;
-  gap: 0.5em;
-  margin: 0.8em 0 0.6em;
-  font-size: 0.6em;
-}
-
-.reveal .flow-step {
-  flex: 1;
-  background: #fff;
-  border-radius: 10px;
-  border-top: 4px solid #2d93ad;
-  padding: 0.6em 0.9em;
+/* Request / response diagram (Jupyter Tiler, "How it works") */
+.reveal .seq {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr 1fr;
+  column-gap: 0.6em;
+  row-gap: 0.35em;
+  align-items: center;
+  font-size: 0.52em;
   line-height: 1.35;
+  margin-bottom: 0.9em;
 }
 
-.reveal .flow-step .label {
-  display: block;
+.reveal .seq-lane {
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.75em;
+  font-size: 0.8em;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #5b6b70;
-  margin-bottom: 0.3em;
+  padding-bottom: 0.3em;
+  border-bottom: 2px solid currentColor;
 }
 
-.reveal .flow-arrow {
-  align-self: center;
-  color: #2d93ad;
-  font-size: 1.4em;
+.reveal .seq-lane.browser { color: #1c7690; }
+.reveal .seq-lane.kernel { color: #3f8f46; }
+
+.reveal .seq-step {
+  position: relative;
+  background: #fff;
+  border-radius: 10px;
+  padding: 0.55em 0.9em 0.55em 2.7em;
+  border-left: 4px solid #2d93ad;
+}
+
+.reveal .seq-step.kernel { border-left-color: #87d68d; }
+
+.reveal .seq-step .n {
+  position: absolute;
+  left: 0.8em;
+  top: 0.55em;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background: #0e1f26;
+  color: #f6f5f1;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85em;
+  text-align: center;
+  line-height: 1.5em;
+}
+
+.reveal .seq-msg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15em;
+  color: #0e1f26;
+}
+
+.reveal .seq-msg code {
+  font-size: 0.9em;
+  color: #1c7690;
+}
+
+.reveal .seq-msg .via {
+  font-size: 0.8em;
+  color: #5b6b70;
+}
+
+/* A horizontal arrow drawn with CSS, pointing right or left */
+.reveal .seq-msg .arrow {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background: #0e1f26;
+}
+
+.reveal .seq-msg .arrow::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  border: 6px solid transparent;
+}
+
+.reveal .seq-msg.right .arrow::after {
+  right: -2px;
+  border-left: 10px solid #0e1f26;
+  border-right: 0;
+}
+
+.reveal .seq-msg.left .arrow::after {
+  left: -2px;
+  border-right: 10px solid #0e1f26;
+  border-left: 0;
 }
 
 /* Video medley ("And more") */
