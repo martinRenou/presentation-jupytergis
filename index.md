@@ -14,6 +14,7 @@ format:
   revealjs:
     theme: ["default", "assets/css/theme.scss"]
     css: "assets/css/slides.css"
+    include-after-body: "assets/js/playback-rate.html"
     highlight-style: "github"
     code-line-numbers: false
     footer: "[jupytergis.readthedocs.io](https://jupytergis.readthedocs.io) · [github.com/geojupyter/jupytergis](https://github.com/geojupyter/jupytergis)"
@@ -61,16 +62,17 @@ Flagship project of the GeoJupyter community.
 ## A GIS that lives in Jupyter
 
 ::: {.lead}
-Runs in JupyterLab, Jupyter Notebook and JupyterLite. No desktop install.
+Runs in JupyterLab, Jupyter Notebook and JupyterLite.
 :::
 
 ::: numbered
 1. Real-time **collaborative** map editing
 2. **Many geo formats**, local or remote
 3. **QGIS project** import and export
-4. A **Python API** to build and edit maps from notebooks
-5. **Story maps**: tell a story with your map
-6. Runs **fully in the browser** with JupyterLite
+4. **Python and R APIs** to build and edit maps from notebooks
+5. **Live tiles** from Xarray computations with Jupyter Tiler
+6. **Story maps**: tell a story with your map
+7. Runs **fully in the browser** with JupyterLite
 :::
 
 ```bash
@@ -78,7 +80,7 @@ pip install jupytergis   # or: mamba install -c conda-forge jupytergis
 ```
 
 :::notes
-These six points are the outline of the talk.
+These seven points are the outline of the talk.
 :::
 
 
@@ -362,12 +364,61 @@ Examples adapted from examples/99-Symbology.ipynb, each cell draws a map in its 
 :::
 
 
-## Jupyter Tiler: live tiles from the kernel
+# <span class="section-number">05</span>R API {.section-slide background-color="#0e1f26"}
 
-Turn any [Xarray](https://xarray.dev) `DataArray` into a map layer. The kernel spawns a
+::: section-sub
+The same maps, from an R notebook.
+:::
+
+
+## Build maps from R
+
+[r-jupytergis](https://github.com/geojupyter/r-jupytergis) brings a `GISDocument` to R,
+on the [xeus-r](https://github.com/jupyter-xeus/xeus-r) kernel.
+
+```r
+library("jupytergis")
+
+doc <- GISDocument$new("france_hiking.jGIS")
+
+doc$add_raster_layer(url = "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                     name = "OpenStreetMap")
+doc$add_geojson_layer(path = "https://.../ne_10m_roads.geojson")
+doc$add_geotiff_layer(path = "https://.../elevation.tif")
+```
+
+:::incremental
+- Same `.jGIS` documents, same frontend as the Python API
+- Same CRDT engine: [Yrs](https://github.com/y-crdt/y-crdt) through its R bindings,
+  [Yr](https://github.com/y-crdt/yr), so R edits are collaborative too
+- Raster, vector tiles, GeoJSON, GeoParquet, GeoPackage, GeoTIFF, GeoZarr, WMS, OpenEO
+:::
+
+:::notes
+Early-stage project, built on r-ywidgets (the R port of ypywidgets).
+Needs JupyterLab with the xeus-r kernel and jupytergis >= 0.16 for the frontend.
+OpenEO layers integrate with the openeo R client.
+:::
+
+
+# <span class="section-number">06</span>Jupyter Tiler {.section-slide background-color="#0e1f26"}
+
+::: section-sub
+Lazy tiling services, spawned from the kernel and displayed live.
+:::
+
+
+## Any DataArray becomes a map layer
+
+Turn an [Xarray](https://xarray.dev) `DataArray` into a layer: the kernel spawns a
 **lazy tiling service**, and JupyterGIS displays it live.
 
 ```python
+import xarray as xr
+from jupytergis import GISDocument
+
+doc = GISDocument()
+
 ds = xr.open_zarr("s3://.../sentinel-2.zarr")   # lazy, nothing loaded yet
 ndsi = (ds.green - ds.swir16) / (ds.green + ds.swir16)
 
@@ -375,7 +426,19 @@ await doc.add_data_array_layer(ndsi, name="NDSI",
                                colormap_name="blues", colormap_range=(0, 1))
 ```
 
-::: {.flow .fragment}
+::: muted
+`pip install "jupytergis[tiler]"`
+:::
+
+:::notes
+Works with any custom computation on a DataArray: no need to precompute or export a
+GeoTIFF first.
+:::
+
+
+## How it works
+
+::: flow
 <div class="flow-step"><span class="label">Kernel</span>Xarray / Dask computation</div>
 <div class="flow-arrow">→</div>
 <div class="flow-step"><span class="label">In-kernel tile server</span>TiTiler computes each tile on request</div>
@@ -383,24 +446,22 @@ await doc.add_data_array_layer(ndsi, name="NDSI",
 <div class="flow-step"><span class="label">JupyterGIS</span>Raster layer</div>
 :::
 
-::: {.muted .fragment}
-Only what is on screen gets computed. Pan or zoom, and new tiles are computed on the fly.
-
-`pip install "jupytergis[tiler]"`
+:::incremental
+- **Only what is on screen gets computed.** Pan or zoom, and new tiles are computed on the fly
+- The tile server runs **inside the kernel**, next to the data
+- Built on [TiTiler](https://developmentseed.org/titiler/) by Development Seed
+- Needs a real kernel: not available in JupyterLite
 :::
 
 :::notes
-Built on TiTiler (Development Seed). The tile server runs inside the kernel, next to
-the data, and is registered as a raster source in the document.
-
-Works with any custom computation on a DataArray: no need to precompute or export a
-GeoTIFF. Needs a real kernel, so not available in JupyterLite.
+The tile server is registered as a raster source in the document, so collaborators
+see the layer too.
 
 Limitation: computation still happens at full resolution, no use of overviews yet.
 :::
 
 
-# <span class="section-number">05</span>Story maps {.section-slide background-color="#0e1f26"}
+# <span class="section-number">07</span>Story maps {.section-slide background-color="#0e1f26"}
 
 ::: section-sub
 Turn a map into a scrolling narrative, and share it as a web page.
@@ -409,7 +470,7 @@ Turn a map into a scrolling narrative, and share it as a web page.
 
 ## Build a story map
 
-<video class="r-stretch" src="assets/videos/jupytergis-story.mp4" controls muted loop playsinline data-autoplay></video>
+<video class="r-stretch" src="assets/videos/jupytergis-story.mp4" data-playback-rate="1.75" controls muted loop playsinline data-autoplay></video>
 
 ::: footer
 Running in JupyterLite, on Notebook.link
@@ -422,7 +483,7 @@ in cyan, then a six-segment "Vertical Scroll" story about the Rhine.
 Each segment saves a map view, and can add a title, photos and markdown, and override
 layer visibility and symbology. Text-only segments are full-screen markdown chapters.
 
-The recording is about 4.5 minutes long: scrub through it rather than playing it all.
+Plays at 1.75x by default (about 2.5 minutes). Scrub through it rather than playing it all.
 :::
 
 
@@ -455,7 +516,7 @@ new symbology model.
 :::
 
 
-# <span class="section-number">06</span>In the browser {.section-slide background-color="#0e1f26"}
+# <span class="section-number">08</span>In the browser {.section-slide background-color="#0e1f26"}
 
 ::: section-sub
 JupyterLite: Jupyter on WebAssembly, no server needed.
