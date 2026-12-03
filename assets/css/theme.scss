@@ -178,29 +178,6 @@ $code-bg: transparent;
   text-align: center;
 }
 
-.reveal .gif-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.6em 1em;
-}
-
-.reveal .gif-grid figure,
-.reveal .gif-grid p {
-  margin: 0;
-}
-
-.reveal .gif-grid figcaption,
-.reveal .gif-grid .caption {
-  font-size: 0.5em !important;
-  margin-top: 0.2em;
-}
-
-.reveal .gif-grid img {
-  max-height: 190px;
-  width: 100%;
-  object-fit: cover;
-}
-
 // ---------- Dark slides (title, sections, closing) ----------
 .reveal .slides section.has-dark-background,
 .reveal .slides section.has-dark-background h1,

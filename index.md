@@ -158,16 +158,61 @@ collaborator".
 :::
 
 
-## Cursors, follow mode, annotations
+## Live cursors {#collab-cursors}
 
-::: gif-grid
-![Live cursors](/assets/images/jupytergis-collab-cursors.gif)
+<video class="r-stretch" src="assets/videos/jupytergis-collab-cursors.mp4" controls muted loop playsinline data-autoplay></video>
 
-![Follow mode](/assets/images/jupytergis-collab-follow.gif)
+::: footer
+Plain JupyterLab with jupyter-collaboration: Léa on the left, Hugo on the right
+:::
 
-![Concurrent edits](/assets/images/jupytergis-collab-edit.gif)
+:::notes
+Two JupyterLab windows on the same france.jGIS document. Each person sees the other's
+pointer live, with a name tag in their color.
+:::
 
-![Spatial annotations](/assets/images/jupytergis-collab-annotate.gif)
+
+## Follow mode {#collab-follow}
+
+<video class="r-stretch" src="assets/videos/jupytergis-collab-follow.mp4" controls muted loop playsinline data-autoplay></video>
+
+::: footer
+Plain JupyterLab with jupyter-collaboration: Léa on the left, Hugo on the right
+:::
+
+:::notes
+Léa clicks Hugo's avatar in the map toolbar: her map gets his color as a border and tracks
+his viewport, all the way to Mont Blanc, where the hiking trails appear. She clicks again
+to stop following.
+:::
+
+
+## Concurrent edits {#collab-edit}
+
+<video class="r-stretch" src="assets/videos/jupytergis-collab-edit.mp4" controls muted loop playsinline data-autoplay></video>
+
+::: footer
+Plain JupyterLab with jupyter-collaboration: Léa on the left, Hugo on the right
+:::
+
+:::notes
+Hugo opens Edit Symbology on the regions layer and switches the color map from cool to
+hot. Léa's map and legend update at the same moment: the document is a shared CRDT.
+:::
+
+
+## Annotations {#collab-annotate}
+
+<video class="r-stretch" src="assets/videos/jupytergis-collab-annotate.mp4" controls muted loop playsinline data-autoplay></video>
+
+::: footer
+Plain JupyterLab with jupyter-collaboration: Léa on the left, Hugo on the right
+:::
+
+:::notes
+Léa right-clicks Mont Blanc, Add Annotation: "Tour du Mont Blanc this summer?". It shows
+up on Hugo's map, he replies "Yes! Let's book the huts." and Léa sees the reply in her
+popup.
 :::
 
 
