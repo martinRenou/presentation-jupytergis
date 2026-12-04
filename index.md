@@ -61,6 +61,87 @@ format:
 ::::::
 
 
+## QuantStack {.intro-slide}
+
+<img src="assets/images/quantstack.svg" alt="QuantStack" class="nostretch intro-logo intro-logo-wide" />
+
+::: {.lead}
+An open-source software company for scientific computing and data science.
+:::
+
+<dl class="intro-facts">
+  <dt>Founded</dt>
+  <dd>2016, in France. A fully distributed team of open-source developers.</dd>
+  <dt>Model</dt>
+  <dd>Funded by grants and companies to build open-source software, upstream</dd>
+  <dt>Contributes to</dt>
+  <dd>Jupyter, JupyterLite, Voilà, conda-forge, mamba, emscripten-forge, Apache Arrow</dd>
+  <dt>Geospatial</dt>
+  <dd>ipyleaflet, and now JupyterGIS</dd>
+</dl>
+
+:::notes
+QuantStack is the company leading JupyterGIS development. Everything we build is open source,
+and most of it lands directly in the upstream projects.
+:::
+
+
+## Project Jupyter {.intro-slide}
+
+<img src="assets/images/jupyter.svg" alt="Jupyter" class="nostretch intro-logo" />
+
+::: {.lead}
+Open standards and tools for interactive computing, in any language.
+:::
+
+<dl class="intro-facts">
+  <dt>Origins</dt>
+  <dd>Grew out of IPython (2001), became Project Jupyter in 2014</dd>
+  <dt>Standards</dt>
+  <dd>The notebook format and the kernel protocol: Python, R, Julia, C++ and many more</dd>
+  <dt>Tools</dt>
+  <dd>JupyterLab, Jupyter Notebook, JupyterHub, JupyterLite, ipywidgets</dd>
+  <dt>Community</dt>
+  <dd>Open governance, millions of users, from classrooms to supercomputers</dd>
+</dl>
+
+<div class="intro-logo-row">
+  <img src="assets/images/jupyterlab.svg" alt="JupyterLab" class="nostretch" />
+  <img src="assets/images/jupyterlite.svg" alt="JupyterLite" class="nostretch" />
+  <img src="assets/images/voila.svg" alt="Voilà" class="nostretch" />
+</div>
+
+:::notes
+Jupyter is the platform JupyterGIS builds on: the document model, collaboration, kernels and
+the browser-only JupyterLite distribution all come from the Jupyter ecosystem.
+:::
+
+
+## QGIS {.intro-slide}
+
+<img src="assets/images/qgis.svg" alt="QGIS" class="nostretch intro-logo" />
+
+::: {.lead}
+The leading free and open-source desktop GIS.
+:::
+
+<dl class="intro-facts">
+  <dt>Origins</dt>
+  <dd>Started in 2002, an OSGeo project</dd>
+  <dt>Features</dt>
+  <dd>View, edit and analyze vector and raster data, with a huge processing toolbox</dd>
+  <dt>Extensible</dt>
+  <dd>Python API (PyQGIS) and a large plugin ecosystem</dd>
+  <dt>Relation to JupyterGIS</dt>
+  <dd>JupyterGIS reads and writes QGIS project files, and follows its conventions</dd>
+</dl>
+
+:::notes
+QGIS is the reference open-source GIS. JupyterGIS does not replace it: it brings GIS to the
+browser and to Jupyter, and stays interoperable through the .qgz project format.
+:::
+
+
 ## JupyterGIS
 
 ![](/assets/images/jupytergis-screenshot.jpg){.r-stretch}
@@ -704,7 +785,65 @@ All in the UI, all in the browser: GPU rendering keeps it smooth while the camer
 :::
 
 
-# <span class="section-number">09</span>In the browser {.section-slide background-color="#0e1f26"}
+# <span class="section-number">09</span>AI agents {.section-slide background-color="#0e1f26"}
+
+::: section-sub
+An AI assistant in JupyterLab and JupyterLite, that can edit your map.
+:::
+
+
+## Jupyter AI Lite
+
+[Jupyter AI Lite](https://github.com/jupyterlab/jupyter-ai-lite): the **Jupyternaut** persona
+of [Jupyter AI](https://github.com/jupyterlab/jupyter-ai), running **in the browser**.
+
+:::incremental
+- Chat and code completions in JupyterLab, Notebook 7 and **JupyterLite**
+- Bring your own model provider
+- **Tool calling**: the agent discovers and runs **JupyterLab and JupyterGIS commands**
+- **Skills**: markdown files that teach the agent a workflow
+- Sensitive commands can require **your approval** before they run
+:::
+
+```bash
+pip install jupyter-ai-lite
+```
+
+:::notes
+Needs JupyterLab >= 4.5 or Notebook >= 7.5. Providers come from the Vercel AI SDK.
+
+Built-in tools: discover_commands, execute_command, browser_fetch, discover_skills,
+load_skill. Other extensions can register their own tools through IToolRegistry.
+Approval is the commandsRequiringApproval setting.
+
+Live demo in JupyterLite: jupyterlab.github.io/jupyter-ai-lite/lab
+:::
+
+
+## An agent that edits your map
+
+::: {.lead}
+Everything you do in JupyterGIS is a JupyterLab command. So the agent can do it too.
+:::
+
+::: numbered
+1. *"Add the hiking trails to my map"*
+2. `discover_commands` finds the JupyterGIS command and its JSON schema
+3. `execute_command` runs it
+4. The layer lands in the **shared document**: live for every collaborator, and undoable
+:::
+
+:::notes
+The *WithParams commands exist for programmatic use: they take a JSON schema (describedBy),
+so the model knows exactly which arguments to send, and they don't open any dialog.
+
+Commands cover layers (GeoJSON, raster, vector tiles, GeoTIFF, GeoParquet, Zarr...),
+symbology, story maps, processing, zoom to layer, undo and redo.
+
+Same idea as the Python API: the agent is just another collaborator on the document.
+:::
+
+# <span class="section-number">10</span>In the browser {.section-slide background-color="#0e1f26"}
 
 ::: section-sub
 JupyterLite: Jupyter on WebAssembly, no server needed.
@@ -775,7 +914,7 @@ Then: demo time.
 </div>
 
 ::: also
-Also: **STAC** catalog search · **hillshade** and terrain · an **openEO** graph editor · AI skills with **Jupyter AI**
+Also: **STAC** catalog search · **hillshade** and terrain · an **openEO** graph editor
 :::
 
 ::: footer

@@ -33,6 +33,62 @@
   margin: 0.15em 0 0;
 }
 
+/* Intro slides (QuantStack, Jupyter, QGIS) */
+.reveal .slides section .intro-logo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 110px;
+  width: auto;
+  margin: 0;
+  border-radius: 0 !important;
+}
+
+.reveal .slides section .intro-logo.intro-logo-wide {
+  height: 70px;
+  top: 0.4em;
+}
+
+.reveal .intro-logo-row {
+  margin-top: 1.2em;
+  padding-top: 0.9em;
+  border-top: 1px solid rgba(14, 31, 38, 0.12);
+}
+
+/* Quarto wraps the images in a <p> */
+.reveal .intro-logo-row,
+.reveal .intro-logo-row p {
+  display: flex;
+  align-items: center;
+  gap: 3em;
+  margin-bottom: 0;
+}
+
+.reveal .slides section .intro-logo-row img {
+  height: 60px;
+  width: auto;
+  margin: 0;
+  border-radius: 0 !important;
+}
+
+.reveal .intro-facts {
+  margin: 0;
+  font-size: 0.8em;
+}
+
+.reveal .intro-facts dt {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #5b6b70;
+  margin-top: 0.9em;
+}
+
+.reveal .intro-facts dd {
+  margin: 0.15em 0 0;
+}
+
 /* Funding / team */
 .reveal .funding-item {
   display: flex;
