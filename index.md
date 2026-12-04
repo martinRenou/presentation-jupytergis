@@ -125,6 +125,7 @@ the browser-only JupyterLite distribution all come from the Jupyter ecosystem.
 The leading free and open-source desktop GIS.
 :::
 
+<div class="intro-split">
 <dl class="intro-facts">
   <dt>Origins</dt>
   <dd>Started in 2002, an OSGeo project</dd>
@@ -135,6 +136,12 @@ The leading free and open-source desktop GIS.
   <dt>Relation to JupyterGIS</dt>
   <dd>JupyterGIS reads and writes QGIS project files, and follows its conventions</dd>
 </dl>
+<img src="assets/images/qgis-screenshot.jpg" alt="The QGIS desktop application" class="nostretch intro-screenshot" />
+</div>
+
+::: footer
+Screenshot: [QGIS Hub](https://hub.qgis.org/screenshots/1), CC0 · Map data © OpenStreetMap contributors
+:::
 
 :::notes
 QGIS is the reference open-source GIS. JupyterGIS does not replace it: it brings GIS to the
@@ -836,7 +843,7 @@ Live demo in JupyterLite: jupyterlab.github.io/jupyter-ai-lite/lab
 :::
 
 
-## Jupyter AI Lite - Create a Jupyter Notebook from a prompt {#ai-notebook}
+## From a prompt to a notebook {#ai-notebook}
 
 <video class="r-stretch" src="assets/videos/jupyter-ai-lite-notebook.mp4" controls muted loop playsinline data-autoplay data-playback-rate="2"></video>
 
@@ -856,6 +863,27 @@ Model: Mistral devstral-2512. No server: the agent, the kernel and the package i
 all run in the browser. Not a JupyterGIS example yet: same mechanism, other commands.
 :::
 
+
+## From a prompt to a map {#ai-jupytergis}
+
+<video class="r-stretch" src="assets/videos/jupyter-ai-lite-jupytergis.mp4" controls muted loop playsinline data-autoplay></video>
+
+::: footer
+Jupyternaut and JupyterGIS in JupyterLite, on Notebook.link
+:::
+
+:::notes
+Prompt: a JupyterGIS project with an OpenStreetMap basemap and three Natural Earth
+GeoJSON layers: world countries, major rivers and populated places.
+
+Jupyternaut discovers the JupyterGIS commands, creates World_Map_Project.jGIS, then adds
+the basemap and the three layers one by one (newRasterWithParams, newGeoJSONWithParams):
+the map fills in live. Then toggling layers, zooming into the Mediterranean and the
+Balkans, and saving.
+
+No generated code: the assistant drives JupyterGIS directly through its commands.
+Same assistant as on the previous slide.
+:::
 
 ## An agent that edits your map
 
