@@ -142,13 +142,22 @@ browser and to Jupyter, and stays interoperable through the .qgz project format.
 :::
 
 
-## JupyterGIS
+## JupyterGIS: build maps together, tell their story {#jupytergis}
 
-![](/assets/images/jupytergis-screenshot.jpg){.r-stretch}
+<video class="r-stretch" src="assets/videos/jupytergis-nepal-flood-specta.mp4" controls muted loop playsinline data-autoplay></video>
+
+::: footer
+The 3D Nepal flood story map, by [@arjxn-py](https://notebook.link/@arjxn-py/3d-nepal-flood), presented with Specta on Notebook.link
+:::
 
 :::notes
 In-browser GIS with real-time collaboration. Built on Jupyter, but usable on its own.
 Flagship project of the GeoJupyter community.
+
+The video: a JupyterGIS story map in 3D (MapLibre), satellite imagery draped on terrain.
+Scrolling flies through the 26 August 2026 flood: where the slope broke off, the steep
+gorge, the valleys with before/after images, the wave down the river, and the barrier
+lakes it left.
 :::
 
 
@@ -201,11 +210,18 @@ These eight points are the outline of the talk.
 <div class="funding-item">
   <p>
     Development led by <a href="https://quantstack.net">QuantStack</a>, with
-    <a href="https://dse.berkeley.edu">Schmidt DSE @ UC Berkeley</a>,
     <a href="https://www.simula.no">Simula Research Lab</a> and
     <a href="https://developmentseed.org">Development Seed</a>.
   </p>
   <img src="assets/images/quantstack.svg" alt="QuantStack" class="funding-logo quantstack-logo" />
+</div>
+
+<div class="funding-item">
+  <p>
+    <a href="https://dse.berkeley.edu">Schmidt DSE @ UC Berkeley</a> has a
+    <strong>research software engineer</strong> on JupyterGIS.
+  </p>
+  <img src="assets/images/schmidt-dse.svg" alt="Schmidt DSE, UC Berkeley" class="funding-logo dse-logo" />
 </div>
 
 
