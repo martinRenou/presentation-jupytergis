@@ -836,6 +836,27 @@ Live demo in JupyterLite: jupyterlab.github.io/jupyter-ai-lite/lab
 :::
 
 
+## Jupyter AI Lite - Create a Jupyter Notebook from a prompt {#ai-notebook}
+
+<video class="r-stretch" src="assets/videos/jupyter-ai-lite-notebook.mp4" controls muted loop playsinline data-autoplay data-playback-rate="2"></video>
+
+::: footer
+Jupyternaut in JupyterLite, on Notebook.link
+:::
+
+:::notes
+Prompt: "create a notebook with a linear regression example using scikit-learn".
+
+Jupyternaut builds the notebook through JupyterLab commands: the chat shows its
+"Execute Command ... add-cell" tool calls, then a summary. Run All: scikit-learn isn't
+installed, so a dialog offers to install it into the in-browser environment, on the fly.
+Every cell runs: synthetic data, train/test split, metrics, the fitted line, residuals.
+
+Model: Mistral devstral-2512. No server: the agent, the kernel and the package install
+all run in the browser. Not a JupyterGIS example yet: same mechanism, other commands.
+:::
+
+
 ## An agent that edits your map
 
 ::: {.lead}
