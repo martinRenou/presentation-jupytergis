@@ -94,6 +94,7 @@ and most of it lands directly in the upstream projects.
 Open standards and tools for interactive computing, in any language.
 :::
 
+<div class="intro-split">
 <dl class="intro-facts">
   <dt>Origins</dt>
   <dd>Grew out of IPython (2001), became Project Jupyter in 2014</dd>
@@ -104,12 +105,20 @@ Open standards and tools for interactive computing, in any language.
   <dt>Community</dt>
   <dd>Open governance, millions of users, from classrooms to supercomputers</dd>
 </dl>
+<div>
+<img src="assets/images/jupyterlab-preview.webp" alt="JupyterLab with notebooks in Python, Julia and R" class="nostretch intro-screenshot intro-screenshot-bare" />
 
 <div class="intro-logo-row">
   <img src="assets/images/jupyterlab.svg" alt="JupyterLab" class="nostretch" />
   <img src="assets/images/jupyterlite.svg" alt="JupyterLite" class="nostretch" />
   <img src="assets/images/voila.svg" alt="Voilà" class="nostretch" />
 </div>
+</div>
+</div>
+
+::: footer
+Image: [jupyter.org](https://jupyter.org)
+:::
 
 :::notes
 Jupyter is the platform JupyterGIS builds on: the document model, collaboration, kernels and

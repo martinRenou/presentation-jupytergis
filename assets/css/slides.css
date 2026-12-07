@@ -86,6 +86,27 @@
   box-shadow: 0 4px 18px rgba(14, 31, 38, 0.18);
 }
 
+.reveal .slides section .intro-screenshot.intro-screenshot-bare {
+  margin-top: 0;
+  border-radius: 0 !important;
+  box-shadow: none;
+}
+
+.reveal .intro-split .intro-logo-row {
+  margin-top: 0.6em;
+  padding-top: 0.6em;
+}
+
+.reveal .intro-split .intro-logo-row,
+.reveal .intro-split .intro-logo-row p {
+  justify-content: center;
+  gap: 2em;
+}
+
+.reveal .slides section .intro-split .intro-logo-row img {
+  height: 40px !important;
+}
+
 .reveal .intro-facts {
   margin: 0;
   font-size: 0.8em;
@@ -342,4 +363,9 @@
   height: 0.8em;
   width: 0.8em;
   vertical-align: baseline;
+}
+
+/* Small shadow under every video */
+.reveal .slides section video {
+  box-shadow: 0 4px 12px rgba(14, 31, 38, 0.18);
 }
