@@ -121,7 +121,7 @@ and most of it lands directly in the upstream projects.
 Open standards and tools for interactive computing, in any language.
 :::
 
-<div class="intro-split">
+<div class="intro-split intro-split-wide">
 <dl class="intro-facts">
   <dt>Origins</dt>
   <dd>Grew out of <a href="https://github.com/ipython/ipython">IPython</a> (2001), became <a href="https://github.com/jupyter">Project Jupyter</a> in 2014</dd>
@@ -139,7 +139,7 @@ Open standards and tools for interactive computing, in any language.
   <dd>Open governance, millions of users, from classrooms to supercomputers</dd>
 </dl>
 <div>
-<img src="assets/images/jupyterlab-preview.webp" alt="JupyterLab with notebooks in Python, Julia and R" class="nostretch intro-screenshot intro-screenshot-bare" />
+<video class="intro-screenshot" src="assets/videos/jupyterlab-notebooks.mp4" controls muted loop playsinline data-autoplay></video>
 
 <div class="intro-logo-row">
   <img src="assets/images/jupyterlab.svg" alt="JupyterLab" class="nostretch" />
@@ -150,10 +150,16 @@ Open standards and tools for interactive computing, in any language.
 </div>
 
 ::: footer
-Image: [jupyter.org](https://jupyter.org)
+JupyterLab: a finished report next to a notebook in progress
 :::
 
 :::notes
+Jupyter is an open-source platform for interactive computing: you write code, run it, and
+see the results right next to your notes and charts, all in one document in your browser.
+
+The video: on the left, a finished report with tables and charts. On the right, a notebook in
+progress: two lines of pandas, run the cell, and a bar chart appears.
+
 Jupyter is the platform JupyterGIS builds on: the document model, collaboration, kernels and
 the browser-only JupyterLite distribution all come from the Jupyter ecosystem.
 :::
