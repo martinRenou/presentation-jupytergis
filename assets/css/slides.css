@@ -125,6 +125,20 @@
   margin: 0.15em 0 0;
 }
 
+.reveal .intro-facts dd.intro-sublist {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1em;
+  row-gap: 0.2em;
+  align-items: baseline;
+}
+
+.reveal .intro-facts dd.intro-sublist > span:nth-child(odd) {
+  font-size: 0.75em;
+  color: #5b6b70;
+  white-space: nowrap;
+}
+
 /* Funding / team */
 .reveal .funding-item {
   display: flex;
@@ -368,4 +382,9 @@
 /* Small shadow under every video */
 .reveal .slides section video {
   box-shadow: 0 4px 12px rgba(14, 31, 38, 0.18);
+}
+
+/* Never break a project name across lines */
+.reveal .intro-facts dd.intro-sublist a {
+  white-space: nowrap;
 }

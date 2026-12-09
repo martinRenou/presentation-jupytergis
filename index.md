@@ -53,7 +53,7 @@ format:
     <a href="https://conda-forge.org/">conda-forge</a>
   </dd>
   <dt>Currently</dt>
-  <dd>Working on <a href="https://github.com/notebook-link">Notebook.link</a></dd>
+  <dd>Working on <a href="https://github.com/notebook-link">Notebook.link</a> and <a href="https://github.com/geojupyter/jupytergis">JupyterGIS</a></dd>
   <dt>GitHub</dt>
   <dd><a href="https://github.com/martinRenou"><code>martinRenou</code></a></dd>
 </dl>
@@ -75,9 +75,36 @@ An open-source software company for scientific computing and data science.
   <dt>Model</dt>
   <dd>Funded by grants and companies to build open-source software, upstream</dd>
   <dt>Contributes to</dt>
-  <dd>Jupyter, JupyterLite, Voilà, conda-forge, mamba, emscripten-forge, Apache Arrow</dd>
+  <dd class="intro-sublist">
+    <span>Jupyter tools</span>
+    <span>
+      <a href="https://github.com/jupyterlab/jupyterlab">JupyterLab</a>,
+      <a href="https://github.com/jupyter/notebook">Jupyter Notebook</a>,
+      <a href="https://github.com/jupyterlite">JupyterLite</a>,
+      <a href="https://github.com/voila-dashboards/voila">Voilà</a>,
+      <a href="https://github.com/jupyter-widgets">jupyter-widgets</a>,
+      <a href="https://github.com/jupyterlab/jupyter-collaboration">jupyter-collaboration</a>,
+      <a href="https://github.com/jupyterlab/jupyter-ai">Jupyter AI</a>,
+      <a href="https://github.com/jupyterlab/jupyter-ai-lite">Jupyter AI Lite</a>
+    </span>
+    <span>Packaging tools</span>
+    <span>
+      <a href="https://github.com/conda-forge">conda-forge</a>,
+      <a href="https://github.com/mamba-org/mamba">mamba</a>,
+      <a href="https://github.com/emscripten-forge">emscripten-forge</a>
+    </span>
+    <span>Computing tools</span>
+    <span>
+      <a href="https://github.com/xtensor-stack/xtensor">xtensor</a>,
+      <a href="https://github.com/xtensor-stack/xsimd">xsimd</a>,
+      <a href="https://github.com/apache/arrow">Apache Arrow</a>
+    </span>
+  </dd>
   <dt>Geospatial</dt>
-  <dd>ipyleaflet, and now JupyterGIS</dd>
+  <dd>
+    <a href="https://github.com/jupyter-widgets/ipyleaflet">ipyleaflet</a>, and now
+    <a href="https://github.com/geojupyter/jupytergis">JupyterGIS</a>
+  </dd>
 </dl>
 
 :::notes
@@ -97,11 +124,17 @@ Open standards and tools for interactive computing, in any language.
 <div class="intro-split">
 <dl class="intro-facts">
   <dt>Origins</dt>
-  <dd>Grew out of IPython (2001), became Project Jupyter in 2014</dd>
+  <dd>Grew out of <a href="https://github.com/ipython/ipython">IPython</a> (2001), became <a href="https://github.com/jupyter">Project Jupyter</a> in 2014</dd>
   <dt>Standards</dt>
-  <dd>The notebook format and the kernel protocol: Python, R, Julia, C++ and many more</dd>
+  <dd>The <a href="https://github.com/jupyter/nbformat">notebook format</a> and the <a href="https://github.com/jupyter/jupyter_client">kernel protocol</a>: Python, R, Julia, C++ and many more</dd>
   <dt>Tools</dt>
-  <dd>JupyterLab, Jupyter Notebook, JupyterHub, JupyterLite, ipywidgets</dd>
+  <dd>
+    <a href="https://github.com/jupyterlab/jupyterlab">JupyterLab</a>,
+    <a href="https://github.com/jupyter/notebook">Jupyter Notebook</a>,
+    <a href="https://github.com/jupyterhub/jupyterhub">JupyterHub</a>,
+    <a href="https://github.com/jupyterlite">JupyterLite</a>,
+    <a href="https://github.com/jupyter-widgets/ipywidgets">ipywidgets</a>
+  </dd>
   <dt>Community</dt>
   <dd>Open governance, millions of users, from classrooms to supercomputers</dd>
 </dl>
@@ -392,6 +425,38 @@ Running in JupyterLite, on Notebook.link
 
 ::: section-sub
 Open a QGIS project and edit it together, in real time.
+:::
+
+
+## QGIS {.intro-slide}
+
+<img src="assets/images/qgis.svg" alt="QGIS" class="nostretch intro-logo" />
+
+::: {.lead}
+The leading free and open-source desktop GIS.
+:::
+
+<div class="intro-split">
+<dl class="intro-facts">
+  <dt>Origins</dt>
+  <dd>Started in 2002, an OSGeo project</dd>
+  <dt>Features</dt>
+  <dd>View, edit and analyze vector and raster data, with a huge processing toolbox</dd>
+  <dt>Extensible</dt>
+  <dd>Python API (PyQGIS) and a large plugin ecosystem</dd>
+  <dt>Relation to JupyterGIS</dt>
+  <dd>JupyterGIS reads and writes QGIS project files, and follows its conventions</dd>
+</dl>
+<img src="assets/images/qgis-screenshot.jpg" alt="The QGIS desktop application" class="nostretch intro-screenshot" />
+</div>
+
+::: footer
+Screenshot: [QGIS Hub](https://hub.qgis.org/screenshots/1), CC0 · Map data © OpenStreetMap contributors
+:::
+
+:::notes
+QGIS is the reference open-source GIS. JupyterGIS does not replace it: it brings GIS to the
+browser and to Jupyter, and stays interoperable through the .qgz project format.
 :::
 
 
