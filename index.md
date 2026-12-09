@@ -948,7 +948,8 @@ Prompt: "create a notebook with a linear regression example using scikit-learn".
 Jupyternaut builds the notebook through JupyterLab commands: the chat shows its
 "Execute Command ... add-cell" tool calls, then a summary. Run All: scikit-learn isn't
 installed, so a dialog offers to install it into the in-browser environment, on the fly.
-Every cell runs: synthetic data, train/test split, metrics, the fitted line, residuals.
+Every cell runs: synthetic house prices, train/test split, metrics, the fitted line,
+residuals, predictions, and a comparison with a polynomial fit.
 
 Model: Mistral devstral-2512. No server: the agent, the kernel and the package install
 all run in the browser. Not a JupyterGIS example yet: same mechanism, other commands.
