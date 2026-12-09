@@ -774,7 +774,7 @@ Plays at 1.75x by default (about 2.5 minutes). Scrub through it rather than play
 :::
 
 
-## Present it with Specta
+## Present it, and share it!
 
 <video class="r-stretch" src="assets/videos/jupytergis-story-specta.mp4" controls muted loop playsinline data-autoplay></video>
 
