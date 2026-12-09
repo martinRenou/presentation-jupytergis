@@ -26,7 +26,6 @@ format:
     background-transition: "none"
     center: false
 ---
-
 ## About me
 
 :::::: about
@@ -181,7 +180,7 @@ takes a screenshot of its own map to check the result.
 :::
 
 
-## JupyterGIS: share their story {#jupytergis}
+## JupyterGIS: tell a story with your map {#jupytergis}
 
 <video class="r-stretch" src="assets/videos/jupytergis-nepal-flood-specta.mp4" controls muted loop playsinline data-autoplay></video>
 
@@ -203,18 +202,16 @@ lakes it left.
 ## A GIS that lives in Jupyter
 
 ::: {.lead}
-Runs in JupyterLab, Jupyter Notebook and JupyterLite.
+Runs in JupyterLab, Jupyter Notebook and JupyterLite, and on **Notebook.link**,
+a free service to share Jupyter documents.
 :::
 
-::: {.numbered .two-col}
-1. Real-time **collaborative** map editing
-2. **Many geo formats**, local or remote
-3. **QGIS project** import and export
-4. **Python and R APIs** to script maps
-5. **Live tiles** from Xarray, with Jupyter Tiler
-6. **Story maps**: tell a story with your map
-7. A new **GPU rendering engine**, with 3D
-8. Runs **fully in the browser**
+::: numbered
+1. **Make maps together**: real-time collaboration, geo formats, QGIS projects, story maps, and 3D
+2. **Maps from code**: Python and R APIs
+3. **Compute on the fly**: live tiles from Xarray with Jupyter Tiler, and from openEO
+4. **AI agents** that build and edit your maps
+5. **Share it**: fully in the browser, with JupyterLite and Notebook.link
 :::
 
 ```bash
@@ -222,52 +219,14 @@ pip install jupytergis   # or: mamba install -c conda-forge jupytergis
 ```
 
 :::notes
-These eight points are the outline of the talk.
+These five points are the outline of the talk.
 :::
 
 
-## Who is behind it
-
-<div class="funding-item">
-  <p>
-    Started from a
-    <a href="https://www.esa.int">European Space Agency</a>
-    grant: <em>Real-time collaboration and collaborative editing for GIS workflows with
-    Jupyter and QGIS.</em>
-  </p>
-  <img src="assets/images/esa.jpeg" class="funding-logo esa-logo" />
-</div>
-
-<div class="funding-item">
-  <p>
-    Multiple grants from the
-    <a href="https://cnes.fr/en">Centre National d'Études Spatiales</a> (CNES).
-  </p>
-  <img src="assets/images/cnes.png" class="funding-logo cnes-logo" />
-</div>
-
-<div class="funding-item">
-  <p>
-    Development led by <a href="https://quantstack.net">QuantStack</a>, with
-    <a href="https://www.simula.no">Simula Research Lab</a> and
-    <a href="https://developmentseed.org">Development Seed</a>.
-  </p>
-  <img src="assets/images/quantstack.svg" alt="QuantStack" class="funding-logo quantstack-logo" />
-</div>
-
-<div class="funding-item">
-  <p>
-    <a href="https://dse.berkeley.edu">Schmidt DSE @ UC Berkeley</a> has a
-    <strong>research software engineer</strong> working full-time on JupyterGIS.
-  </p>
-  <img src="assets/images/schmidt-dse.svg" alt="Schmidt DSE, UC Berkeley" class="funding-logo dse-logo" />
-</div>
-
-
-# <span class="section-number">01</span>Collaborative GIS editing {.section-slide background-color="#0e1f26"}
+# <span class="section-number">01</span>Make maps together {.section-slide background-color="#0e1f26"}
 
 ::: section-sub
-Google Docs, for maps.
+Real-time collaboration, geo formats, QGIS projects, story maps, and 3D.
 :::
 
 
@@ -354,13 +313,6 @@ popup.
 :::
 
 
-# <span class="section-number">02</span>Geo formats {.section-slide background-color="#0e1f26"}
-
-::: section-sub
-Vector and raster, local files or remote URLs, rendered in the browser.
-:::
-
-
 ## Supported formats
 
 ::::::::columns
@@ -384,10 +336,6 @@ Vector and raster, local files or remote URLs, rendered in the browser.
 - Images, hillshade, terrain
 :::::
 ::::::::
-
-:::fragment
-Plus **STAC** catalog search and **OpenEO** process graphs.
-:::
 
 :::notes
 Rendering is done client-side with OpenLayers. COGs are streamed by range requests,
@@ -424,13 +372,6 @@ Running in JupyterLite, on Notebook.link
   (through Notebook.link's CORS proxy)
 - Plain white at first: raw elevation values
 - "hot" color map in the symbology editor, then zoom on the peaks
-:::
-
-
-# <span class="section-number">03</span>QGIS interoperability {.section-slide background-color="#0e1f26"}
-
-::: section-sub
-Open a QGIS project and edit it together, in real time.
 :::
 
 
@@ -524,10 +465,120 @@ project in Jupyter, collaborate on it, send it back.
 :::
 
 
-# <span class="section-number">04</span>Python API {.section-slide background-color="#0e1f26"}
+## Build a story map
+
+<video class="r-stretch" src="assets/videos/jupytergis-story.mp4" data-playback-rate="1.75" controls muted loop playsinline data-autoplay></video>
+
+::: footer
+Running in JupyterLite, on Notebook.link
+:::
+
+:::notes
+Built from scratch in the Story Editor: satellite basemap, Natural Earth rivers styled
+in cyan, then a six-segment "Vertical Scroll" story about the Rhine.
+
+Each segment saves a map view, and can add a title, photos and markdown, and override
+layer visibility and symbology. Text-only segments are full-screen markdown chapters.
+
+Plays at 1.75x by default (about 2.5 minutes). Scrub through it rather than playing it all.
+:::
+
+
+## Present it, and share it!
+
+<video class="r-stretch" src="assets/videos/jupytergis-story-specta.mp4" controls muted loop playsinline data-autoplay></video>
+
+::: footer
+The Rhine story, presented with Specta on Notebook.link
+:::
+
+:::notes
+Specta renders notebooks and JupyterGIS documents as clean web apps, without the
+JupyterLab interface. Scrolling the page drives the map from one segment to the next.
+:::
+
+
+## Our release notes are a story map
+
+<video class="r-stretch" src="assets/videos/jupytergis-announcement-specta.mp4" controls muted loop playsinline data-autoplay></video>
+
+<a class="cta" href="https://notebook.link/@martinRenou/jupytergis-announcement">
+  <img src="assets/images/notebook-link-logo.svg" alt="" class="notebook-link-logo" />
+  Read it on Notebook.link
+</a>
+
+::: footer
+Presented with Specta, on Notebook.link
+:::
+
+:::notes
+The JupyterGIS 0.16 announcement is itself a JupyterGIS story map, presented with Specta.
+It covers the redesigned story maps, OpenEO layers, Xarray layers via Jupyter Tiler and the
+new symbology model.
+:::
+
+
+## From OpenLayers to MapLibre + deck.gl
+
+[Feature preview]{.badge}
+
+We are moving from [OpenLayers](https://openlayers.org) to [MapLibre GL](https://maplibre.org)
+combined with [deck.gl](https://deck.gl): GPU-accelerated rendering.
+
+::::::::columns
+:::::{.column width=50%}
+:::incremental
+- **Much faster** rendering of large datasets
+- **3D**: 3D Tiles, 3D data, terrain
+- Same `.jGIS` documents, same Python API
+:::
+:::::
+
+:::::{.column width=50%}
+Opt in per document:
+
+```python
+doc = GISDocument(map_adapter="maplibre")
+```
+
+::: muted
+Work in progress: not every layer type and tool is supported yet.
+:::
+:::::
+::::::::
+
+:::notes
+Still WIP, available as a feature preview. OpenLayers remains the default.
+
+Not yet supported in the MapLibre adapter: story maps, draw tool, layer comparison,
+Shapefile / GeoParquet / GeoPackage / GeoZarr / OpenEO sources.
+:::
+
+
+## 3D in action {#deckgl-3d}
+
+<video class="r-stretch" src="assets/videos/jupytergis-3d.mp4" controls muted loop playsinline data-autoplay></video>
+
+::: footer
+MapLibre + deck.gl adapter, running in JupyterLite on Notebook.link
+:::
+
+:::notes
+About 4,600 Vancouver city blocks (GeoJSON from the deck.gl examples), extruded with
+deck.gl on a tilted dark basemap. The document uses the MapLibre adapter.
+
+- Height comes from the new "elevation" encoding: sqrt(valuePerSqm) * 6, a Vega expression
+- Edit Symbology: color the blocks by "growth" with a Viridis color map (quantile classes)
+- Edit Symbology again: switch the elevation expression to Python, valuePerSqm ** 0.5 * 20
+
+All in the UI, all in the browser: GPU rendering keeps it smooth while the camera rotates.
+:::
+
+
+# <span class="section-number">02</span>Maps from code {.section-slide background-color="#0e1f26"}
 
 ::: section-sub
-Script maps from a notebook. The kernel is just another collaborator.
+Script maps from Python or R. The kernel is just another collaborator.
 :::
 
 
@@ -607,13 +658,6 @@ Examples adapted from examples/99-Symbology.ipynb, each cell draws a map in its 
 :::
 
 
-# <span class="section-number">05</span>R API {.section-slide background-color="#0e1f26"}
-
-::: section-sub
-The same maps, from an R notebook.
-:::
-
-
 ## Build maps from R
 
 [r-jupytergis](https://github.com/geojupyter/r-jupytergis) brings a `GISDocument` to R,
@@ -644,10 +688,10 @@ OpenEO layers integrate with the openeo R client.
 :::
 
 
-# <span class="section-number">06</span>Jupyter Tiler {.section-slide background-color="#0e1f26"}
+# <span class="section-number">03</span>Compute on the fly {.section-slide background-color="#0e1f26"}
 
 ::: section-sub
-Lazy tiling services, spawned from the kernel and displayed live.
+Tiles computed on demand: from your kernel with Jupyter Tiler, or from openEO.
 :::
 
 
@@ -819,11 +863,6 @@ Nothing exported to GeoTIFF: the kernel serves the tiles through jupyter-server-
 Long computations are cut from the video.
 :::
 
-# <span class="section-number">07</span>OpenEO {.section-slide background-color="#0e1f26"}
-
-::: section-sub
-Earth observation processing on the backend, displayed tile by tile.
-:::
 
 ## A snow classifier, computed by openEO {#openeo-snow}
 
@@ -846,131 +885,7 @@ A red "HTTP 500" toast may flash: one tile failed on the backend and was retried
 :::
 
 
-# <span class="section-number">08</span>Story maps {.section-slide background-color="#0e1f26"}
-
-::: section-sub
-Turn a map into a scrolling narrative, and share it as a web page.
-:::
-
-
-## Build a story map
-
-<video class="r-stretch" src="assets/videos/jupytergis-story.mp4" data-playback-rate="1.75" controls muted loop playsinline data-autoplay></video>
-
-::: footer
-Running in JupyterLite, on Notebook.link
-:::
-
-:::notes
-Built from scratch in the Story Editor: satellite basemap, Natural Earth rivers styled
-in cyan, then a six-segment "Vertical Scroll" story about the Rhine.
-
-Each segment saves a map view, and can add a title, photos and markdown, and override
-layer visibility and symbology. Text-only segments are full-screen markdown chapters.
-
-Plays at 1.75x by default (about 2.5 minutes). Scrub through it rather than playing it all.
-:::
-
-
-## Present it, and share it!
-
-<video class="r-stretch" src="assets/videos/jupytergis-story-specta.mp4" controls muted loop playsinline data-autoplay></video>
-
-::: footer
-The Rhine story, presented with Specta on Notebook.link
-:::
-
-:::notes
-Specta renders notebooks and JupyterGIS documents as clean web apps, without the
-JupyterLab interface. Scrolling the page drives the map from one segment to the next.
-:::
-
-
-## Our release notes are a story map
-
-<video class="r-stretch" src="assets/videos/jupytergis-announcement-specta.mp4" controls muted loop playsinline data-autoplay></video>
-
-<a class="cta" href="https://notebook.link/@martinRenou/jupytergis-announcement">
-  <img src="assets/images/notebook-link-logo.svg" alt="" class="notebook-link-logo" />
-  Read it on Notebook.link
-</a>
-
-::: footer
-Presented with Specta, on Notebook.link
-:::
-
-:::notes
-The JupyterGIS 0.16 announcement is itself a JupyterGIS story map, presented with Specta.
-It covers the redesigned story maps, OpenEO layers, Xarray layers via Jupyter Tiler and the
-new symbology model.
-:::
-
-
-# <span class="section-number">09</span>A new rendering engine {.section-slide background-color="#0e1f26"}
-
-::: section-sub
-MapLibre + deck.gl: GPU rendering, and maps in 3D.
-:::
-
-
-## From OpenLayers to MapLibre + deck.gl
-
-[Feature preview]{.badge}
-
-We are moving from [OpenLayers](https://openlayers.org) to [MapLibre GL](https://maplibre.org)
-combined with [deck.gl](https://deck.gl): GPU-accelerated rendering.
-
-::::::::columns
-:::::{.column width=50%}
-:::incremental
-- **Much faster** rendering of large datasets
-- **3D**: 3D Tiles, 3D data, terrain
-- Same `.jGIS` documents, same Python API
-:::
-:::::
-
-:::::{.column width=50%}
-Opt in per document:
-
-```python
-doc = GISDocument(map_adapter="maplibre")
-```
-
-::: muted
-Work in progress: not every layer type and tool is supported yet.
-:::
-:::::
-::::::::
-
-:::notes
-Still WIP, available as a feature preview. OpenLayers remains the default.
-
-Not yet supported in the MapLibre adapter: story maps, draw tool, layer comparison,
-Shapefile / GeoParquet / GeoPackage / GeoZarr / OpenEO sources.
-:::
-
-
-## 3D in action {#deckgl-3d}
-
-<video class="r-stretch" src="assets/videos/jupytergis-3d.mp4" controls muted loop playsinline data-autoplay></video>
-
-::: footer
-MapLibre + deck.gl adapter, running in JupyterLite on Notebook.link
-:::
-
-:::notes
-About 4,600 Vancouver city blocks (GeoJSON from the deck.gl examples), extruded with
-deck.gl on a tilted dark basemap. The document uses the MapLibre adapter.
-
-- Height comes from the new "elevation" encoding: sqrt(valuePerSqm) * 6, a Vega expression
-- Edit Symbology: color the blocks by "growth" with a Viridis color map (quantile classes)
-- Edit Symbology again: switch the elevation expression to Python, valuePerSqm ** 0.5 * 20
-
-All in the UI, all in the browser: GPU rendering keeps it smooth while the camera rotates.
-:::
-
-
-# <span class="section-number">10</span>AI agents {.section-slide background-color="#0e1f26"}
+# <span class="section-number">04</span>AI agents {.section-slide background-color="#0e1f26"}
 
 ::: section-sub
 An AI assistant in JupyterLab and JupyterLite, that can edit your map.
@@ -1001,7 +916,7 @@ Built-in tools: discover_commands, execute_command, browser_fetch, discover_skil
 load_skill. Other extensions can register their own tools through IToolRegistry.
 Approval is the commandsRequiringApproval setting.
 
-Live demo in JupyterLite: jupyterlab.github.io/jupyter-ai-lite/lab
+Try it online, in JupyterLite: jupyterlab.github.io/jupyter-ai-lite/lab
 :::
 
 
@@ -1048,10 +963,11 @@ No generated code: the assistant drives JupyterGIS directly through its commands
 Same assistant as on the previous slide.
 :::
 
-# <span class="section-number">11</span>In the browser {.section-slide background-color="#0e1f26"}
+
+# <span class="section-number">05</span>Share it {.section-slide background-color="#0e1f26"}
 
 ::: section-sub
-JupyterLite: Jupyter on WebAssembly, no server needed.
+Fully in the browser: JupyterLite and Notebook.link.
 :::
 
 
@@ -1072,8 +988,9 @@ with Python compiled to WebAssembly.
 :::
 
 ::: notes
-Next slide: Notebook.link, then demo time.
+Next slide: Notebook.link.
 :::
+
 
 ## Notebook.link
 
@@ -1100,8 +1017,6 @@ notebook.link/github/<org>/<repo>, which is how the link above works.
   bucket that sends no CORS headers
 - Presentation view is Specta, as in the story map slides
 - Remote kernels (linux-64) for packages that don't build for WebAssembly
-
-Then: demo time.
 :::
 
 
@@ -1161,6 +1076,44 @@ single-document view, and Run All draws the chart again, in their browser.
   <img src="assets/images/notebook-link-logo.svg" alt="" class="notebook-link-logo" />
   Try JupyterGIS in your browser
 </a>
+
+
+## Who is behind it
+
+<div class="funding-item">
+  <p>
+    Started from a
+    <a href="https://www.esa.int">European Space Agency</a>
+    grant: <em>Real-time collaboration and collaborative editing for GIS workflows with
+    Jupyter and QGIS.</em>
+  </p>
+  <img src="assets/images/esa.jpeg" class="funding-logo esa-logo" />
+</div>
+
+<div class="funding-item">
+  <p>
+    Multiple grants from the
+    <a href="https://cnes.fr/en">Centre National d'Études Spatiales</a> (CNES).
+  </p>
+  <img src="assets/images/cnes.png" class="funding-logo cnes-logo" />
+</div>
+
+<div class="funding-item">
+  <p>
+    Development led by <a href="https://quantstack.net">QuantStack</a>, with
+    <a href="https://www.simula.no">Simula Research Lab</a> and
+    <a href="https://developmentseed.org">Development Seed</a>.
+  </p>
+  <img src="assets/images/quantstack.svg" alt="QuantStack" class="funding-logo quantstack-logo" />
+</div>
+
+<div class="funding-item">
+  <p>
+    <a href="https://dse.berkeley.edu">Schmidt DSE @ UC Berkeley</a> has a
+    <strong>research software engineer</strong> working full-time on JupyterGIS.
+  </p>
+  <img src="assets/images/schmidt-dse.svg" alt="Schmidt DSE, UC Berkeley" class="funding-logo dse-logo" />
+</div>
 
 
 # Thank you {.section-slide background-color="#0e1f26"}
