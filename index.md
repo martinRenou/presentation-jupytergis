@@ -126,39 +126,23 @@ the browser-only JupyterLite distribution all come from the Jupyter ecosystem.
 :::
 
 
-## QGIS {.intro-slide}
+## JupyterGIS: build a map with an AI agent {#jupytergis-ai}
 
-<img src="assets/images/qgis.svg" alt="QGIS" class="nostretch intro-logo" />
-
-::: {.lead}
-The leading free and open-source desktop GIS.
-:::
-
-<div class="intro-split">
-<dl class="intro-facts">
-  <dt>Origins</dt>
-  <dd>Started in 2002, an OSGeo project</dd>
-  <dt>Features</dt>
-  <dd>View, edit and analyze vector and raster data, with a huge processing toolbox</dd>
-  <dt>Extensible</dt>
-  <dd>Python API (PyQGIS) and a large plugin ecosystem</dd>
-  <dt>Relation to JupyterGIS</dt>
-  <dd>JupyterGIS reads and writes QGIS project files, and follows its conventions</dd>
-</dl>
-<img src="assets/images/qgis-screenshot.jpg" alt="The QGIS desktop application" class="nostretch intro-screenshot" />
-</div>
+<video class="r-stretch" src="assets/videos/jupytergis-ai.mp4" controls muted loop playsinline data-autoplay></video>
 
 ::: footer
-Screenshot: [QGIS Hub](https://hub.qgis.org/screenshots/1), CC0 · Map data © OpenStreetMap contributors
+From an empty file to a 3D map of Vancouver, one chat message at a time
 :::
 
 :::notes
-QGIS is the reference open-source GIS. JupyterGIS does not replace it: it brings GIS to the
-browser and to Jupyter, and stays interoperable through the .qgz project format.
+The agent starts from an empty map and adds a satellite basemap, flies to downtown
+Vancouver tilted in 3D, and adds land value for each city block. It extrudes and colors
+the blocks by value and adds terrain so the mountains rise behind the city. Finally it
+takes a screenshot of its own map to check the result.
 :::
 
 
-## JupyterGIS: build maps together, tell their story {#jupytergis}
+## JupyterGIS: share their story {#jupytergis}
 
 <video class="r-stretch" src="assets/videos/jupytergis-nepal-flood-specta.mp4" controls muted loop playsinline data-autoplay></video>
 
@@ -235,7 +219,7 @@ These eight points are the outline of the talk.
 <div class="funding-item">
   <p>
     <a href="https://dse.berkeley.edu">Schmidt DSE @ UC Berkeley</a> has a
-    <strong>research software engineer</strong> on JupyterGIS.
+    <strong>research software engineer</strong> working full-time on JupyterGIS.
   </p>
   <img src="assets/images/schmidt-dse.svg" alt="Schmidt DSE, UC Berkeley" class="funding-logo dse-logo" />
 </div>
