@@ -651,7 +651,78 @@ Lazy tiling services, spawned from the kernel and displayed live.
 :::
 
 
-## Any DataArray becomes a map layer
+## What is a tile? {#what-is-a-tile .nostretch}
+
+<div class="tile-pyramid">
+<figure class="tile-level">
+<div class="tile-grid" style="--n:1">
+<div><img src="assets/images/tiles/0/0/0.png" alt=""><span>0/0/0</span></div>
+<div class="tile-screen" style="left:5.3%; top:13.2%; width:90.0%; height:44.0%"><em>your screen</em></div>
+</div>
+<figcaption><strong>Zoom 0</strong> · 256 px · 1 tile<br><b>1 loaded</b></figcaption>
+</figure>
+<figure class="tile-level fragment" data-fragment-index="1">
+<div class="tile-grid" style="--n:2">
+<div><img src="assets/images/tiles/1/0/0.png" alt=""><span>1/0/0</span></div>
+<div><img src="assets/images/tiles/1/1/0.png" alt=""><span>1/1/0</span></div>
+<div class="off"><img src="assets/images/tiles/1/0/1.png" alt=""><span>1/0/1</span></div>
+<div class="off"><img src="assets/images/tiles/1/1/1.png" alt=""><span>1/1/1</span></div>
+<div class="tile-screen" style="left:27.8%; top:24.2%; width:45.0%; height:22.0%"><em>your screen</em></div>
+</div>
+<figcaption><strong>Zoom 1</strong> · 512 px · 4 tiles<br><b>2 loaded</b></figcaption>
+</figure>
+<figure class="tile-level fragment" data-fragment-index="2">
+<div class="tile-grid" style="--n:4">
+<div class="off"><img src="assets/images/tiles/2/0/0.png" alt=""><span>2/0/0</span></div>
+<div class="off"><img src="assets/images/tiles/2/1/0.png" alt=""><span>2/1/0</span></div>
+<div class="off"><img src="assets/images/tiles/2/2/0.png" alt=""><span>2/2/0</span></div>
+<div class="off"><img src="assets/images/tiles/2/3/0.png" alt=""><span>2/3/0</span></div>
+<div class="off"><img src="assets/images/tiles/2/0/1.png" alt=""><span>2/0/1</span></div>
+<div><img src="assets/images/tiles/2/1/1.png" alt=""><span>2/1/1</span></div>
+<div><img src="assets/images/tiles/2/2/1.png" alt=""><span>2/2/1</span></div>
+<div class="off"><img src="assets/images/tiles/2/3/1.png" alt=""><span>2/3/1</span></div>
+<div class="off"><img src="assets/images/tiles/2/0/2.png" alt=""><span>2/0/2</span></div>
+<div class="off"><img src="assets/images/tiles/2/1/2.png" alt=""><span>2/1/2</span></div>
+<div class="off"><img src="assets/images/tiles/2/2/2.png" alt=""><span>2/2/2</span></div>
+<div class="off"><img src="assets/images/tiles/2/3/2.png" alt=""><span>2/3/2</span></div>
+<div class="off"><img src="assets/images/tiles/2/0/3.png" alt=""><span>2/0/3</span></div>
+<div class="off"><img src="assets/images/tiles/2/1/3.png" alt=""><span>2/1/3</span></div>
+<div class="off"><img src="assets/images/tiles/2/2/3.png" alt=""><span>2/2/3</span></div>
+<div class="off"><img src="assets/images/tiles/2/3/3.png" alt=""><span>2/3/3</span></div>
+<div class="tile-screen" style="left:39.0%; top:29.7%; width:22.5%; height:11.0%"><em>your screen</em></div>
+</div>
+<figcaption><strong>Zoom 2</strong> · 1024 px · 16 tiles<br><b>2 loaded</b></figcaption>
+</figure>
+</div>
+
+Zooming in **doubles the size of the world** in pixels: too big for one image,
+so it is cut into **256 × 256 px tiles**, addressed by **zoom / x / y**.
+
+::: {.tile-callout .fragment data-fragment-index="2"}
+**The map only loads the tiles on screen.** <span>At zoom 10: 262,144 px wide, a million tiles</span>
+:::
+
+::: tile-credit
+Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
+:::
+
+:::notes
+Why tiles: a web map has one image of the world per zoom level, and each zoom level
+doubles its width and height. Zoom 0: the whole world in 256 px. Zoom 1: 512 px.
+Zoom 2: 1024 px. Zoom 10: 262,144 px wide, far too big to send as one image.
+
+So each level is cut into 256 px squares: zoom z has 2^z × 2^z tiles, addressed by
+z/x/y: zoom, column, row from the top-left.
+
+The three maps are drawn at the same size, the screen frame is the same screen at each
+level: as the world doubles, the screen covers half as much of it. The map only fetches
+the tiles under the screen: 1, then 2, then 2 here. The number of tiles loaded stays
+small whatever the zoom; it is what makes the tiler lazy: it computes only the tiles
+asked for. 10/516/378, the tile requested in "How it works", is inside 2/2/1.
+:::
+
+
+## Any DataArray becomes a tiled map layer
 
 Turn an [Xarray](https://xarray.dev) `DataArray` into a layer: the kernel spawns a
 **lazy tiling service**, and JupyterGIS displays it live.
