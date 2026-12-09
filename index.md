@@ -1077,7 +1077,7 @@ Next slide: Notebook.link, then demo time.
 
 ## Notebook.link
 
-JupyterLite, with **your projects saved in the cloud**. Open a link, the notebook runs.
+Notebook.link is a **free service** to share **Jupyter Notebooks** and other Jupyter Documents like **JupyterGIS**.
 
 ::: numbered
 1. **Customize your environment**: conda packages from emscripten-forge, solved in the browser, locked
