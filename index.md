@@ -748,7 +748,29 @@ Nothing exported to GeoTIFF: the kernel serves the tiles through jupyter-server-
 Long computations are cut from the video.
 :::
 
-# <span class="section-number">07</span>Story maps {.section-slide background-color="#0e1f26"}
+# <span class="section-number">07</span>OpenEO {.section-slide background-color="#0e1f26"}
+
+::: section-sub
+Earth observation processing on the backend, displayed tile by tile.
+:::
+
+## A snow classifier, computed by openEO {#openeo-snow}
+
+<video class="r-stretch" src="assets/videos/jupytergis-openeo.mp4" controls muted loop playsinline data-autoplay></video>
+
+::: footer
+[openEO](https://openeo.org) process graph from a notebook, running in JupyterLite on Notebook.link
+:::
+
+:::notes
+A notebook builds an openEO process graph (NDSI/NDVI snow classifier on Sentinel-2 over
+the Pyrenees, CDSE backend) and adds it with add_openeo_tile_layer. The backend computes
+each tile on demand; long waits are cut from the video.
+A red "HTTP 500" toast may flash: one tile failed on the backend and was retried.
+:::
+
+
+# <span class="section-number">08</span>Story maps {.section-slide background-color="#0e1f26"}
 
 ::: section-sub
 Turn a map into a scrolling narrative, and share it as a web page.
@@ -808,7 +830,7 @@ new symbology model.
 :::
 
 
-# <span class="section-number">08</span>A new rendering engine {.section-slide background-color="#0e1f26"}
+# <span class="section-number">09</span>A new rendering engine {.section-slide background-color="#0e1f26"}
 
 ::: section-sub
 MapLibre + deck.gl: GPU rendering, and maps in 3D.
@@ -872,7 +894,7 @@ All in the UI, all in the browser: GPU rendering keeps it smooth while the camer
 :::
 
 
-# <span class="section-number">09</span>AI agents {.section-slide background-color="#0e1f26"}
+# <span class="section-number">10</span>AI agents {.section-slide background-color="#0e1f26"}
 
 ::: section-sub
 An AI assistant in JupyterLab and JupyterLite, that can edit your map.
@@ -972,7 +994,7 @@ symbology, story maps, processing, zoom to layer, undo and redo.
 Same idea as the Python API: the agent is just another collaborator on the document.
 :::
 
-# <span class="section-number">10</span>In the browser {.section-slide background-color="#0e1f26"}
+# <span class="section-number">11</span>In the browser {.section-slide background-color="#0e1f26"}
 
 ::: section-sub
 JupyterLite: Jupyter on WebAssembly, no server needed.
@@ -1029,36 +1051,46 @@ Then: demo time.
 :::
 
 
-## And more {.nostretch}
+## 1. Customize your environment {#notebook-link-compose}
 
-<div class="video-grid">
-<figure>
-<video src="assets/videos/jupytergis-processing.mp4" controls muted loop playsinline data-autoplay></video>
-<figcaption><strong>GDAL processing</strong>, in the browser: buffer around airports</figcaption>
-</figure>
-<figure>
-<video src="assets/videos/jupytergis-openeo.mp4" controls muted loop playsinline data-autoplay></video>
-<figcaption><strong>openEO</strong>: a snow classifier, computed tile by tile on the backend</figcaption>
-</figure>
-</div>
-
-::: also
-Also: **STAC** catalog search · **hillshade** and terrain · an **openEO** graph editor
-:::
+<video class="r-stretch" src="assets/videos/notebook-link-compose.mp4" controls muted loop playsinline data-autoplay></video>
 
 ::: footer
-Running in JupyterLite, on Notebook.link
+A "Data science" environment with numpy, pandas, matplotlib and an R kernel, solved in the browser
 :::
 
 :::notes
-Left: right-click a layer, Processing, Buffer. GDAL (ogr2ogr compiled to WebAssembly)
-computes it in about a second, with no server. The buffers look like ovals because the
-distance is in degrees, stretched by Web Mercator.
+A new environment: add numpy, pandas, matplotlib and xeus-r (an R kernel) to the YAML.
+It is solved in the browser as you type, then the lock file appears and it is saved.
+:::
 
-Right: a notebook builds an openEO process graph (NDSI/NDVI snow classifier on
-Sentinel-2 over the Pyrenees, CDSE backend) and adds it with add_openeo_tile_layer.
-The backend computes each tile on demand; long waits are cut from the video.
-A red "HTTP 500" toast may flash: one tile failed on the backend and was retried.
+
+## 2. Build your content {#notebook-link-build}
+
+<video class="r-stretch" src="assets/videos/notebook-link-build.mp4" controls muted loop playsinline data-autoplay></video>
+
+::: footer
+A new project on the Python scientific stack, opened in JupyterLab in the browser
+:::
+
+:::notes
+A new project, "Spiral explorer", on the Python Scientific Stack environment, launched in
+JupyterLab running in the browser. A notebook with a markdown title and Matplotlib code
+that draws a spiral, saved as spiral.ipynb. Files are stored in the cloud.
+:::
+
+
+## 3. Ship it with a link {#notebook-link-share}
+
+<video class="r-stretch" src="assets/videos/notebook-link-share.mp4" controls muted loop playsinline data-autoplay></video>
+
+::: footer
+A link to one notebook, from a snapshot of the project, opened in the single-document view
+:::
+
+:::notes
+Make a link to spiral.ipynb from a snapshot of the project. Anyone who opens it gets the
+single-document view, and Run All draws the chart again, in their browser.
 :::
 
 
