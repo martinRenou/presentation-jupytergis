@@ -758,6 +758,11 @@ Earth observation processing on the backend, displayed tile by tile.
 
 <video class="r-stretch" src="assets/videos/jupytergis-openeo.mp4" controls muted loop playsinline data-autoplay></video>
 
+<a class="cta" href="https://notebook.link/@martinRenou/jupytergis-openeo-gallery">
+  <img src="assets/images/notebook-link-logo.svg" alt="" class="notebook-link-logo" />
+  Try it on Notebook.link
+</a>
+
 ::: footer
 [openEO](https://openeo.org) process graph from a notebook, running in JupyterLite on Notebook.link
 :::
@@ -969,29 +974,6 @@ Balkans, and saving.
 
 No generated code: the assistant drives JupyterGIS directly through its commands.
 Same assistant as on the previous slide.
-:::
-
-## An agent that edits your map
-
-::: {.lead}
-Everything you do in JupyterGIS is a JupyterLab command. So the agent can do it too.
-:::
-
-::: numbered
-1. *"Add the hiking trails to my map"*
-2. `discover_commands` finds the JupyterGIS command and its JSON schema
-3. `execute_command` runs it
-4. The layer lands in the **shared document**: live for every collaborator, and undoable
-:::
-
-:::notes
-The *WithParams commands exist for programmatic use: they take a JSON schema (describedBy),
-so the model knows exactly which arguments to send, and they don't open any dialog.
-
-Commands cover layers (GeoJSON, raster, vector tiles, GeoTIFF, GeoParquet, Zarr...),
-symbology, story maps, processing, zoom to layer, undo and redo.
-
-Same idea as the Python API: the agent is just another collaborator on the document.
 :::
 
 # <span class="section-number">11</span>In the browser {.section-slide background-color="#0e1f26"}
