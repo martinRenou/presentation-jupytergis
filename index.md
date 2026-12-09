@@ -766,10 +766,13 @@ asked for. 10/516/378, the tile requested in "How it works", is inside 2/2/1.
 :::
 
 
-## Any DataArray becomes a tiled map layer
+## jupyter-tiler {#jupyter-tiler}
 
-Turn an [Xarray](https://xarray.dev) `DataArray` into a layer: the kernel spawns a
-**lazy tiling service**, and JupyterGIS displays it live.
+### Any DataArray becomes a tiled map layer
+
+[jupyter-tiler](https://github.com/geojupyter/jupyter-tiler) is a **Jupyter server extension**
+that serves an [Xarray](https://xarray.dev) `DataArray` as **map tiles**, computed lazily in
+your kernel. JupyterGIS uses it to display any `DataArray` live.
 
 ```python
 import xarray as xr
@@ -789,6 +792,12 @@ await doc.add_data_array_layer(ndsi, name="NDSI",
 :::
 
 :::notes
+jupyter-tiler is a GeoJupyter project, by Matt Fisher, still experimental. It starts a
+TiTiler tile server in the kernel and proxies it through the Jupyter server
+(jupyter-server-proxy), so the browser can reach it locally, on an intranet or on an
+authenticated JupyterHub. It is a building block for map libraries: JupyterGIS uses it,
+and Leafmap, ipyleaflet or ipyopenlayers can too.
+
 Works with any custom computation on a DataArray: no need to precompute or export a
 GeoTIFF first.
 :::
@@ -864,7 +873,12 @@ Long computations are cut from the video.
 :::
 
 
-## A snow classifier, computed by openEO {#openeo-snow}
+## openEO {#openeo-snow}
+
+### A snow classifier, computed by openEO
+
+[openEO](https://openeo.org) is an **open API to process Earth observation data** in the cloud:
+here, each map tile is computed by the openEO backend.
 
 <video class="r-stretch" src="assets/videos/jupytergis-openeo.mp4" controls muted loop playsinline data-autoplay></video>
 
